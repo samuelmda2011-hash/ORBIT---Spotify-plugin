@@ -1,0 +1,338 @@
+/*
+  Tela de letras.
+  Camadas: fundo ambiente com as cores da capa (.lyrics-ambient) → cabeçalho com contexto da faixa → letra.
+  Geometria estável: tamanho, peso, espaçamento e quebra de linha são os mesmos em todos os estados do verso;
+  só cor, opacidade e brilho mudam. Assim o destaque nunca empurra os outros versos, mesmo em versos longos.
+  Modo leve: sem desfoque e sem brilho. Movimento reduzido ou desligado: sem transições.
+*/
+.orbit-app .page.page-lyrics {
+  --lyrics-color-1:#334740;
+  --ly-base:var(--look-lyrics-bg,#151817);
+  --ly-ink:var(--look-lyrics-ink,#a1a9a2);
+  --ly-active:var(--look-lyrics-active,color-mix(in srgb,#fff 90%,var(--lyrics-color-3,var(--lyrics-color-1))));
+  --ly-glow:var(--lyrics-color-3,var(--lyrics-color-2,#ffffff));
+  --ly-size:clamp(1.4rem,3vw,2.5rem);
+  --ly-fs:calc(var(--ly-size) * var(--look-lyrics-size,1));
+  --ly-gap:var(--look-lyrics-gap,clamp(8px,1.6vh,16px));
+  --ly-inset:clamp(12px,1.6vw,22px);
+  --ly-fade-top:44px;
+  --ly-fade-bottom:72px;
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  height:100%;
+  min-height:280px;
+  max-width:none;
+  padding:calc(var(--top-h) + 8px) max(4px,calc(clamp(16px,3.4vw,48px) - var(--ly-inset))) var(--dock-space);
+  overflow:hidden;
+  background:var(--ly-base);
+}
+@supports (width:1cqi) {
+  .orbit-app .page.page-lyrics {--ly-size:clamp(1.4rem,4.4cqi,2.5rem)}
+}
+/* Com a tela de letras aberta, a barra superior deixa a cor passar. */
+.orbit-app[data-page=lyrics][data-lite][data-surface] .header {
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+
+/* ---------- Fundo ambiente: tons da capa como vidro fosco ---------- */
+.orbit-app .lyrics-ambient {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.orbit-app .lyrics-ambient i {
+  position:absolute;
+  border-radius:50%;
+  -webkit-mask-image:radial-gradient(closest-side,#000 18%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 18%,transparent 100%);
+}
+.orbit-app .lyrics-ambient i:nth-child(1) {
+  width:120%;height:95%;left:-32%;top:-42%;
+  background:color-mix(in srgb,var(--lyrics-color-1) 82%,#fff 6%);
+  opacity:.9;
+}
+.orbit-app .lyrics-ambient i:nth-child(2) {
+  width:78%;height:82%;right:-28%;top:6%;
+  background:color-mix(in srgb,var(--lyrics-color-2,var(--lyrics-color-1)) 84%,#000);
+  opacity:.6;
+}
+.orbit-app .lyrics-ambient i:nth-child(3) {
+  width:100%;height:70%;left:2%;bottom:-44%;
+  background:color-mix(in srgb,var(--lyrics-color-3,var(--lyrics-color-1)) 78%,#000);
+  opacity:.4;
+}
+/* Véu fosco: escurece e uniformiza para a letra sempre ter contraste. */
+.orbit-app .lyrics-ambient::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--ly-base) 26%,transparent),
+    color-mix(in srgb,var(--ly-base) 50%,transparent) 55%,
+    color-mix(in srgb,var(--ly-base) 80%,transparent));
+}
+.orbit-app[data-lite=false] .lyrics-ambient::after {
+  -webkit-backdrop-filter:blur(34px) saturate(1.2);
+  backdrop-filter:blur(34px) saturate(1.2);
+}
+.orbit-app[data-look-lyrics-album=false] .lyrics-ambient {display:none}
+.orbit-app[data-look-lyrics-album=false] .page-lyrics {
+  --ly-active:var(--look-lyrics-active,#fff);
+  --ly-glow:#fff;
+}
+.orbit-app[data-motion=on] .lyrics-ambient i {transition:background-color .9s ease}
+
+/* ---------- Cabeçalho: contexto da faixa e controles ---------- */
+.orbit-app .lyrics-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  min-width:0;
+  padding:4px var(--ly-inset) 14px;
+}
+.orbit-app .lyrics-meta {display:flex;align-items:center;flex:1 1 300px;min-width:0;gap:14px;padding:0}
+.orbit-app .lyrics-cover {
+  width:60px;
+  height:60px;
+  flex:none;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 0 0 1px #ffffff1a,0 12px 28px -10px #000c;
+}
+.orbit-app .lyrics-id {display:grid;gap:1px;min-width:0}
+.orbit-app .lyrics-id p {margin:0;min-width:0;overflow-wrap:anywhere}
+.orbit-app .lyrics-eyebrow {
+  margin:0 0 3px;
+  color:#b4bbb6;
+  font-size:.68rem;
+  font-weight:650;
+  letter-spacing:.14em;
+  line-height:1.2;
+  text-transform:uppercase;
+}
+.orbit-app .lyrics-track {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  color:#f6f8f6;
+  font-size:1.14rem;
+  font-weight:650;
+  letter-spacing:-.02em;
+  line-height:1.25;
+}
+.orbit-app .lyrics-id .lyrics-artist {color:#cfd5d0;font-size:.88rem}
+.orbit-app .lyrics-id .lyrics-credit {margin-top:2px;color:#aab2ac;font-size:.74rem}
+.orbit-app .lyrics-actions {display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.orbit-app .lyrics-actions :is(.chip,.text-button) {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:36px;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:.8rem;
+  white-space:nowrap;
+}
+.orbit-app .lyrics-actions .chip {
+  border:1px solid #ffffff24;
+  background:color-mix(in srgb,#fff 9%,transparent);
+  color:#f1f4f1;
+}
+.orbit-app .lyrics-actions .chip:hover {background:color-mix(in srgb,#fff 17%,transparent)}
+.orbit-app .lyrics-actions .text-button {color:#cfd5d0}
+.orbit-app .lyrics-actions .text-button:hover {color:#fff}
+.orbit-app .lyrics-full svg {width:15px;height:15px}
+/* Ligado: tom suave do acento, sem bloco cheio. O ponto diferencia sem depender só da cor. */
+.orbit-app .lyrics-actions .chip[aria-pressed=true] {
+  border-color:color-mix(in srgb,var(--accent) 52%,transparent);
+  background:color-mix(in srgb,var(--accent) 20%,transparent);
+  color:color-mix(in srgb,var(--accent) 80%,#fff);
+  font-weight:600;
+}
+.orbit-app .lyrics-actions .chip[aria-pressed=true]:hover {background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.orbit-app .lyrics-follow::before {
+  content:'';
+  width:8px;
+  height:8px;
+  box-sizing:border-box;
+  border:1.5px solid currentColor;
+  border-radius:50%;
+}
+.orbit-app .lyrics-follow[aria-pressed=true]::before {background:currentColor}
+/* Desligado (depois de rolar à mão): fica evidente como voltar ao verso atual. */
+.orbit-app .lyrics-actions .lyrics-follow[aria-pressed=false] {
+  border-color:color-mix(in srgb,var(--accent) 60%,transparent);
+  color:#fff;
+}
+
+/* ---------- Letra ---------- */
+.orbit-app .lyrics-panel {position:relative;display:grid;grid-template-rows:minmax(0,1fr);min-height:0;border-radius:16px}
+.orbit-app .lyrics-panel:has(.lyrics-scroll:focus-visible) {outline:2px solid var(--accent);outline-offset:2px}
+.orbit-app .lyrics-scroll {
+  min-height:0;
+  overflow:auto;
+  overflow-anchor:none;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  scrollbar-width:thin;
+  scrollbar-color:#ffffff30 transparent;
+  scroll-padding-block:var(--ly-fade-bottom);
+  container-type:inline-size;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ly-fade-top),#000 calc(100% - var(--ly-fade-bottom)),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 var(--ly-fade-top),#000 calc(100% - var(--ly-fade-bottom)),transparent 100%);
+}
+.orbit-app .lyrics-scroll:focus-visible {outline:none}
+.orbit-app .lyrics-scroll:has(.lyrics-status:not([hidden])),
+.orbit-app .lyrics-scroll:focus-within {-webkit-mask-image:none;mask-image:none}
+.orbit-app .lyrics-status {
+  max-width:36rem;
+  margin:18px 0;
+  padding:16px 18px;
+  border:1px solid #ffffff1f;
+  border-radius:16px;
+  background:color-mix(in srgb,#000 30%,transparent);
+  color:#e3e7e3;
+  font-size:.95rem;
+  line-height:1.5;
+}
+.orbit-app .lyrics-status[hidden] {display:none}
+.orbit-app .lyrics-list {
+  display:grid;
+  max-width:62rem;
+  margin:0;
+  padding:max(var(--ly-fade-top),clamp(14px,3.5vh,36px)) var(--ly-inset) var(--ly-fade-bottom);
+  gap:var(--ly-gap);
+}
+.orbit-app .page-lyrics[data-synced=true] .lyrics-list {padding-bottom:clamp(120px,40dvh,420px)}
+
+.orbit-app .lyrics-line {
+  display:block;
+  box-sizing:border-box;
+  width:calc(100% + var(--ly-inset) * 2);
+  margin:0 calc(var(--ly-inset) * -1);
+  padding:.14em var(--ly-inset);
+  border:0;
+  border-radius:.55em;
+  background:transparent;
+  color:#e6e9e6;
+  font-family:inherit;
+  font-size:var(--ly-fs);
+  font-weight:700;
+  letter-spacing:-.032em;
+  line-height:1.22;
+  text-align:var(--look-lyrics-align,left);
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+/* Letra sem marcação de tempo: texto corrido, mais compacto, todo legível. */
+.orbit-app .page-lyrics[data-synced=false] .lyrics-line {
+  padding-block:.06em;
+  font-size:calc(var(--ly-fs) * .74);
+  font-weight:600;
+  letter-spacing:-.014em;
+  line-height:1.42;
+}
+.orbit-app .page-lyrics[data-synced=false] .lyrics-list {gap:calc(var(--ly-gap) * .6)}
+
+/* Estados do verso (sincronizada). Anterior < futuro < próximo < atual. */
+.orbit-app .page-lyrics[data-synced=true] .lyrics-line {color:var(--ly-ink);cursor:pointer}
+.orbit-app .page-lyrics[data-synced=true] .lyrics-line:has(~ .lyrics-line[aria-current=true]) {
+  color:color-mix(in srgb,var(--ly-ink) 66%,transparent);
+}
+.orbit-app .page-lyrics[data-synced=true] .lyrics-line[aria-current=true] + .lyrics-line {
+  color:color-mix(in srgb,var(--ly-active) 52%,var(--ly-ink));
+}
+.orbit-app .page-lyrics[data-synced=true] .lyrics-line[aria-current=true] {color:var(--ly-active)}
+.orbit-app[data-lite=false] .page-lyrics[data-synced=true] .lyrics-line[aria-current=true] {
+  text-shadow:0 0 .7em color-mix(in srgb,var(--ly-glow) 46%,transparent);
+}
+/* Passar o mouse ou focar com o teclado. */
+.orbit-app .page-lyrics[data-synced=true] button.lyrics-line:not([aria-current=true]):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,#fff 7%,transparent);
+  color:color-mix(in srgb,var(--ly-active) 82%,var(--ly-ink));
+}
+.orbit-app .page-lyrics[data-synced=true] button.lyrics-line[aria-current=true]:hover {
+  background:color-mix(in srgb,#fff 5%,transparent);
+}
+.orbit-app button.lyrics-line:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+
+/* Transições curtas só com animação ligada e sem movimento reduzido. */
+.orbit-app[data-motion=on] .lyrics-line {transition:color .26s ease,background-color .15s ease}
+.orbit-app[data-motion=on][data-lite=false] .page-lyrics[data-synced=true] .lyrics-line {
+  transition:color .26s ease,background-color .15s ease,text-shadow .26s ease;
+}
+/* Animação desligada nas configurações: nada se move nesta tela. */
+.orbit-app[data-motion=off] :is(.lyrics-line,.lyrics-actions .chip),
+.orbit-app[data-motion=off] .lyrics-ambient i {transition:none}
+@keyframes orbit-lyrics-in {from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:none}}
+.orbit-app[data-motion=on] .lyrics-list:not([hidden]) {animation:orbit-lyrics-in .34s ease-out both}
+
+/* ---------- Tela cheia: mais espaço e respiro ---------- */
+.orbit-app[data-lyrics-full=true] .page.page-lyrics {
+  --ly-size:clamp(1.9rem,4.4vw,3.9rem);
+  --ly-gap:var(--look-lyrics-gap,clamp(14px,2.6vh,30px));
+  --ly-inset:clamp(16px,1.6vw,30px);
+  --ly-fade-top:40px;
+  --ly-fade-bottom:110px;
+  position:fixed;
+  z-index:12;
+  inset:var(--native-titlebar,0px) 0 0;
+  width:100%;
+  height:auto;
+  min-height:0;
+  margin:0;
+  padding:clamp(18px,4vh,44px) max(4px,calc(max(clamp(24px,8vw,150px),calc((100vw - 1320px) / 2)) - var(--ly-inset))) clamp(18px,4vh,40px);
+}
+@supports (width:1cqi) {
+  .orbit-app[data-lyrics-full=true] .page.page-lyrics {--ly-size:clamp(1.9rem,4.8cqi,4rem)}
+}
+.orbit-app[data-lyrics-full=true] .page-lyrics:fullscreen {inset:0}
+.orbit-app[data-lyrics-full=true] .lyrics-header {padding-bottom:clamp(10px,2.4vh,26px)}
+.orbit-app[data-lyrics-full=true] .lyrics-cover {width:72px;height:72px;border-radius:12px}
+.orbit-app[data-lyrics-full=true] .lyrics-track {font-size:1.3rem}
+.orbit-app[data-lyrics-full=true] .lyrics-id .lyrics-artist {font-size:.98rem}
+.orbit-app[data-lyrics-full=true] .lyrics-list {max-width:none;padding-top:max(var(--ly-fade-top),clamp(18px,6vh,60px))}
+.orbit-app[data-lyrics-full=true] .lyrics-line {line-height:1.2}
+.orbit-app[data-lyrics-full=true] :is(.rail,.header,.player-bar,.mobile-nav) {visibility:hidden}
+
+/* ---------- Janelas menores e baixas ---------- */
+@media (max-height:700px) {
+  .orbit-app .lyrics-cover {width:48px;height:48px;border-radius:8px}
+  .orbit-app .lyrics-header {padding-bottom:8px}
+  .orbit-app .lyrics-actions :is(.chip,.text-button) {min-height:34px}
+  .orbit-app .page.page-lyrics {--ly-fade-bottom:56px}
+}
+@media (max-width:700px) {
+  .orbit-app .lyrics-header {gap:10px 14px}
+  .orbit-app .lyrics-meta {flex-basis:100%}
+  .orbit-app .lyrics-actions {justify-content:flex-start}
+  .orbit-app .lyrics-actions :is(.chip,.text-button) {padding-inline:11px}
+}
+
+/* ---------- Movimento reduzido e contraste forçado ---------- */
+@media (prefers-reduced-motion:reduce) {
+  .orbit-app :is(.lyrics-line,.lyrics-actions .chip),
+  .orbit-app[data-motion=on] .lyrics-line,
+  .orbit-app[data-motion=on][data-lite=false] .page-lyrics[data-synced=true] .lyrics-line,
+  .orbit-app[data-motion=on] .lyrics-ambient i {transition:none}
+  .orbit-app[data-motion=on] .lyrics-list:not([hidden]) {animation:none}
+}
+@media (forced-colors:active) {
+  .orbit-app .lyrics-ambient {display:none}
+  .orbit-app .lyrics-scroll {-webkit-mask-image:none;mask-image:none}
+  .orbit-app .page-lyrics[data-synced=true] .lyrics-line,
+  .orbit-app .page-lyrics[data-synced=true] .lyrics-line[aria-current=true] + .lyrics-line {color:CanvasText}
+  .orbit-app .page-lyrics[data-synced=true] .lyrics-line[aria-current=true] {color:Highlight;text-decoration:underline}
+  .orbit-app .lyrics-actions .chip {border-color:ButtonText}
+  .orbit-app .lyrics-actions .chip[aria-pressed=true] {border-color:Highlight;color:HighlightText;background:Highlight}
+}

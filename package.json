@@ -1,0 +1,17 @@
+{
+  "name": "orbit-spicetify",
+  "version": "0.25.0",
+  "private": true,
+  "description": "Music navigation and customizable album-centered visualizers for Spicetify",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs tests/*.test.mjs",
+    "check": "node --check orbit.js && node --check companion/server.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  },
+  "overrides": {
+    "decimal.js": "10.6.0"
+  }
+}

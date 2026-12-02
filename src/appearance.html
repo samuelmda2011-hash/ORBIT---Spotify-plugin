@@ -1,0 +1,87 @@
+<section class="appearance-studio" data-settings-panel="appearance" aria-labelledby="orbit-appearance-title" hidden>
+  <h2 id="orbit-appearance-title">Aparência</h2>
+  <div class="studio-tabs" role="group" aria-label="Categorias de aparência">
+    <button class="chip" type="button" data-studio-tab="interface" aria-pressed="true">Interface</button>
+    <button class="chip" type="button" data-studio-tab="symbol" aria-pressed="false">Símbolo</button>
+    <button class="chip" type="button" data-studio-tab="screens" aria-pressed="false">Telas</button>
+    <button class="chip" type="button" data-studio-tab="advanced" aria-pressed="false">Avançado</button>
+  </div>
+  <section data-studio-panel="interface" aria-label="Interface">
+    <div class="settings-card studio-themes">
+      <div><h3>Temas</h3><p class="subtitle">Escolha uma base e ajuste cada cor abaixo.</p></div>
+      <div class="studio-presets" role="group" aria-label="Temas"></div>
+    </div>
+    <div class="studio-columns">
+      <div class="settings-card studio-card">
+        <h3>Paleta da interface</h3>
+        <div class="studio-colors" data-studio-fields="colors"></div>
+        <label class="studio-field">Cor de destaque<input type="color" data-setting="accent"></label>
+        <label class="studio-field">Cores da capa no visualizador<input class="settings-switch" type="checkbox" data-setting="visualAuto"></label>
+      </div>
+      <div class="settings-card studio-card">
+        <h3>Layout e tipografia</h3>
+        <label class="studio-field">Superfície<select data-setting="surface"><option value="graphite">Grafite</option><option value="ink">Tinta</option><option value="copper">Cobre</option><option value="glass">Vidro</option></select></label>
+        <label class="studio-field">Densidade<select data-setting="density"><option value="0">Relaxada</option><option value="1">Padrão</option><option value="2">Compacta</option></select></label>
+        <label class="studio-field">Raio dos cantos<span class="settings-range"><input type="range" min="6" max="30" step="2" data-setting="radius"><output data-setting-value="radius" data-unit=" px"></output></span></label>
+        <div data-studio-fields="layout"></div>
+        <label class="studio-field">Anéis de foco em destaque<input class="settings-switch" type="checkbox" data-setting="boldFocus"></label>
+        <label class="studio-field">Animação<input class="settings-switch" type="checkbox" data-setting="motion"></label>
+        <label class="studio-field">Modo leve<input class="settings-switch" type="checkbox" data-setting="lite"></label>
+      </div>
+    </div>
+  </section>
+  <section data-studio-panel="symbol" aria-label="Símbolo" hidden>
+    <div class="settings-card studio-logo-card">
+      <div class="studio-logo-stage">
+        <button type="button" class="brand-button studio-logo-button" data-brand-button aria-label="Experimentar símbolo do ORBIT"><span class="brand-mark" aria-hidden="true"><span class="mark-art"></span></span></button>
+        <div><h3 data-brand-name>Planeta</h3><p class="subtitle">Clique no símbolo para experimentar o quique.</p></div>
+      </div>
+      <div data-studio-fields="symbol"></div>
+    </div>
+    <div class="settings-card studio-card">
+      <h3>Formas na rotação</h3>
+      <p class="subtitle">Marque as formas que entram na sequência ou no sorteio.</p>
+      <div class="studio-shapes" role="group" aria-label="Formas do símbolo"></div>
+      <div class="studio-actions"><label class="chip studio-upload">Importar imagem para o símbolo<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" data-studio-file="logo"></label><button type="button" class="chip" data-studio-action="remove-logo" hidden>Remover imagem do símbolo</button></div>
+    </div>
+  </section>
+  <section data-studio-panel="screens" aria-label="Telas" hidden>
+    <div class="studio-columns">
+      <div class="settings-card studio-card">
+        <h3>Papel de parede</h3>
+        <div class="studio-wallpaper" aria-hidden="true"></div>
+        <div class="studio-actions"><label class="chip studio-upload">Escolher imagem de fundo<input type="file" accept="image/png,image/jpeg,image/webp" data-studio-file="wallpaper"></label><button type="button" class="chip" data-studio-action="remove-wallpaper" hidden>Remover fundo</button></div>
+        <div data-studio-fields="wallpaper"></div>
+      </div>
+      <div class="settings-card studio-card">
+        <h3>Letras</h3>
+        <div class="studio-lyrics" aria-hidden="true"><span>Uma linha de cada vez</span><b>A faixa ganha vida</b></div>
+        <div data-studio-fields="lyrics"></div>
+      </div>
+      <div class="settings-card studio-card">
+        <h3>Visualizador e Companhia</h3>
+        <div data-studio-fields="player"></div>
+        <div class="studio-actions"><button type="button" class="chip" data-cmd="visual-settings">Ajustar visualizador</button><button type="button" class="chip" data-tab="companion">Ajustar avatar</button></div>
+      </div>
+      <div class="settings-card studio-card">
+        <h3>Abertura e revelação</h3>
+        <div data-studio-fields="scenes"></div>
+        <div class="studio-actions"><button type="button" class="chip" data-cmd="intro">Rever abertura</button><button type="button" class="chip" data-tab="atelier">Ajustar cometa</button></div>
+      </div>
+    </div>
+  </section>
+  <section data-studio-panel="advanced" aria-label="CSS e temas salvos" hidden>
+    <div class="settings-card studio-card">
+      <h3>CSS personalizado</h3>
+      <p class="subtitle">Escreva regras para as telas do ORBIT. Use Alt + Shift + Backspace para desligar o CSS se uma regra esconder os controles.</p>
+      <textarea class="studio-css" aria-label="CSS personalizado" maxlength="20000" rows="7" spellcheck="false" placeholder=".orbit-app .tile { border-width: 2px; }"></textarea>
+      <div class="studio-actions"><button type="button" class="primary" data-studio-action="apply-css">Aplicar CSS</button><label class="studio-inline">CSS ativo<input class="settings-switch" type="checkbox" data-look="cssOn"></label></div>
+    </div>
+    <div class="settings-card studio-card">
+      <h3>Exportar e restaurar</h3>
+      <p class="subtitle">Salve seu visual em JSON para usar em outra instalação.</p>
+      <div class="studio-actions"><button type="button" class="chip" data-studio-action="export">Exportar aparência</button><label class="chip studio-upload">Importar aparência<input type="file" accept=".json,application/json" data-studio-file="theme"></label><button type="button" class="chip" data-studio-action="reset">Restaurar aparência</button></div>
+    </div>
+  </section>
+  <p class="sr-only studio-status" role="status"></p>
+</section>

@@ -1,0 +1,122 @@
+﻿ORBIT 0.25.0 · GUIA RÁPIDO PARA WINDOWS
+
+1. ABRA O ORBIT
+
+Extraia o ZIP inteiro. Já tenha o Spotify para PC aberto, com login
+feito. Em uma instalação nova, aguarde um minuto após o login.
+O Spicetify, que carrega o ORBIT dentro do Spotify, vem no pacote.
+O instalador reaproveita o que já estiver no PC ou prepara a cópia
+2.46.7 para Windows x64, sem download extra.
+
+• Para instalar ou atualizar e abrir o menu de IA, dê dois cliques em
+  Preparar-ORBIT.cmd. Se já instalou esta versão, abra Conectar-IA.cmd.
+• Para usar só o player e os visualizadores, abra Instalar-ORBIT.cmd.
+  O capturador de áudio usa o .NET Framework 4.x do próprio Windows.
+  Essa instalação usa os arquivos do ZIP, sem baixar dependências.
+
+No menu do instalador, digite 1 para Português (Brasil), 2 para English
+ou 3 para Español. Enter mantém o último idioma. Na primeira instalação,
+Enter usa português. Para mudar depois, abra Instalar-ORBIT.cmd de novo.
+
+Ao abrir o ORBIT, o cometa espera o Spotify ficar visível para entrar.
+Você pode pular a abertura com Esc, rever em Personalizar > Rever
+abertura ou ligar a opção “Exibir cometa ao abrir” nesse mesmo painel.
+
+English: Extract the ZIP, open Instalar-ORBIT.cmd, then enter 2 for English.
+Replay the opening in Customize. Run the installer again to change languages.
+Español: Extrae el ZIP, abre Instalar-ORBIT.cmd y pulsa 3 para elegir español.
+Puedes repetir la apertura en Personalizar y cambiar de idioma en el instalador.
+
+2. ESCOLHA UMA IA EM CONEXÕES
+
+No menu que abrir no navegador, escolha o provedor e o modelo e clique
+em “Usar esta IA”. Mantenha a janela do Companion aberta. Esse serviço
+local liga o ORBIT à IA que você selecionou.
+
+• ChatGPT via Codex — Comece em “Padrão do provedor”. Se abrir a tela de
+  autorização, entre com sua conta ChatGPT no navegador. Volte ao menu
+  e clique de novo em “Usar esta IA” se ele pedir. O login dá ao Codex
+  acesso aos modelos disponíveis para a sua conta.
+• OpenCode — Escolha “Automático · preparar servidor” e um modelo. Se o
+  modelo pedir autenticação, use “Abrir login do OpenCode”, digite
+  /connect e conecte a conta do provedor do modelo. Se você já tem um
+  servidor OpenCode v2, escolha o endereço detectado e informe a senha
+  somente se ele pedir. No modo automático, o ORBIT cuida do servidor.
+• Gemini ou Claude — Clique em “Obter chave de API” para abrir o painel
+  do provedor. A chave autoriza os pedidos na sua cota de API e pode
+  gerar cobrança conforme o plano. Cole-a no menu, clique em “Listar
+  modelos da conta” e escolha o modelo. Confira os termos exibidos para
+  o seu uso, inclusive a idade mínima, antes de conectar.
+• Modelo no PC — Escolha um Qwen. Depois de baixado, ele responde pela
+  CPU, sem internet nem conta. O 0.5B é a opção que ocupa menos espaço.
+
+No Spotify, abra ORBIT → Companhia e envie “Oi” para testar. O pareamento
+é automático com o instalador. Se falhar, cole o código do terminal em
+ORBIT → Conexões, no campo “Código de conexão local”. Se o navegador não
+abrir, use o endereço mostrado no terminal. Chaves digitadas no menu
+ficam na memória do Companion até ele fechar.
+
+3. O QUE O ORBIT BAIXA AUTOMATICAMENTE
+
+Necessário para abrir o Companion, se faltar no PC
+• Node.js 22 portátil para Windows x64, com npm, e a lista SHA-256 para
+  verificar o ZIP. Reutiliza um Node.js 22 ou superior com npm, ou a
+  cópia portátil já preparada. O Spotify é instalado à parte.
+
+De acordo com a opção escolhida
+• ChatGPT via Codex — Codex CLI (@openai/codex) e dependências do npm,
+  se o CLI faltar. O modelo responde online.
+• OpenCode automático — OpenCode v2 (@opencode/cli@2) e dependências do
+  npm, se faltar um CLI compatível. Um servidor detectado dispensa isso.
+• Gemini ou Claude — O ORBIT consulta a API. Zero download de CLI ou
+  modelo para esses provedores.
+• Modelo no PC — Motor llama.cpp b11865 para CPU x64 e o arquivo GGUF
+  do Qwen escolhido (0.5B, 491 MB, ou 1.5B, 1,12 GB).
+
+Somente se você escolher uma voz baixável
+• Em “Vozes locais”, clique em “Baixar e instalar”. Se não houver Python
+  compatível (3.10 a 3.13 x64), ou se ele falhar ao criar o ambiente,
+  o ORBIT baixa uv 0.13.10 (ZIP e dados de verificação), Python 3.12
+  portátil e pip. A primeira instalação de cada motor baixa também
+  suas dependências do PyPI.
+• Piper — piper-tts 1.8.0, modelo .onnx e configuração .onnx.json da voz
+  escolhida (cerca de 63 MB por voz).
+• Kokoro — kokoro-onnx 0.6.1, kokoro-v1.0.int8.onnx e voices-v1.0.bin
+  (cerca de 142 MB). As vozes Kokoro compartilham esses dois arquivos.
+• Com Piper externo, “Baixar voz” pede ao seu servidor Piper que baixe
+  a voz escolhida no catálogo dele. Beeps e texto dispensam esses downloads.
+
+As dependências do ORBIT ficam em %LOCALAPPDATA%\ORBIT. Os tamanhos dos
+modelos acima não incluem os motores e as dependências compartilhadas.
+Para mais detalhes e links dos provedores, abra CONEXOES.md.
+
+4. CONFIGURAÇÕES E JANELA FLUTUANTE
+
+Abra Configurações na barra lateral para acessar ajustes de som,
+desempenho, visualizador, Spotify, abertura e sessão.
+
+Em Visualizador, clique em “Abrir janela flutuante”. No Windows,
+arraste pelo desenho ou pela pequena alça no topo para mover
+a janela, inclusive para outro monitor. O botão direito fecha.
+Brilho, tamanho, canto inicial e posição salva ficam em
+Configurações → Janela flutuante.
+
+A janela transparente usa o processo de áudio incluído no pacote.
+Se ela não abrir, execute Instalar-ORBIT.cmd. Você também pode
+usar “Abrir no navegador” e tentar por lá com o áudio do Windows.
+O Picture-in-Picture do navegador tem moldura própria.
+
+5. TELA CHEIA NAS LETRAS
+
+Na aba Letras, clique em “Tela cheia”. Esc volta à tela normal.
+O verso ativo fica mais claro. Clique num verso sincronizado para
+ir diretamente à posição dele na música.
+
+6. BUSCA, AVANÇO E MOVIMENTO
+
+Se o catálogo limitar as consultas, o ORBIT mostra os resultados
+disponíveis. O botão “Buscar no Spotify” abre a mesma pesquisa.
+O botão de próxima faixa verifica se o player avançou. Se a
+faixa reiniciar, ele tenta a próxima disponível no contexto.
+Para desligar a suavização da roda e a transição de abas, use
+Configurações → Desempenho → Movimento e efeitos.

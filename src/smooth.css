@@ -1,0 +1,21 @@
+/* Rolagem suave: camadas próprias para as superfícies que rolam e menos custo por quadro enquanto algo se move.
+   O atributo data-scrolling é ligado por comfort.js enquanto houver rolagem e sai ~140 ms depois que ela para. */
+
+/* Cada rolador vira uma camada do compositor. O conteúdo é rasterizado uma vez e deslocado, em vez de repintado. */
+.orbit-app :is(.pages,.rail,.lyrics-scroll) {
+  will-change:scroll-position;
+  scroll-behavior:auto; /* quem anima é o comfort.js; um segundo suavizador causaria tremor */
+}
+
+/* Vidro: o desfoque de cada cartão precisa ser recalculado a cada quadro em que o cartão se move.
+   Enquanto rola, o cartão usa só a cor translúcida; o fundo atrás dele é um degradê, então a diferença é mínima.
+   Barra superior, player e barra lateral mantêm o desfoque, para o visual não mudar no meio do gesto. */
+.orbit-app[data-scrolling=true][data-surface=glass][data-lite=false] :is(.tile,.settings-card,.collection-card) {
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+/* Cartões e linhas não precisam animar o hover enquanto passam sob o ponteiro. */
+.orbit-app[data-scrolling=true] :is(.collection-card,.music-row,.tile,.settings-card) {
+  transition:none;
+}

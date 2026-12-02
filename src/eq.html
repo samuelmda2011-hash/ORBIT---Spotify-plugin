@@ -1,0 +1,65 @@
+<section data-settings-panel="eq" aria-labelledby="orbit-eq-title" hidden>
+  <h2 id="orbit-eq-title">Equalizador</h2>
+  <div class="settings-card orbit-eq">
+    <p class="eq-source subtitle"></p>
+    <div class="eq-actions">
+      <button type="button" class="chip" data-eq-mode="simple" aria-pressed="true">Simples</button>
+      <button type="button" class="chip" data-eq-mode="advanced" aria-pressed="false">Paramétrico</button>
+      <label>Preset <select class="eq-preset"><option value="">Personalizado</option></select></label>
+      <button type="button" class="chip eq-ab" aria-pressed="false">Com EQ</button>
+      <label class="check"><input class="eq-match" type="checkbox" checked> Igualar nível A/B</label>
+    </div>
+    <canvas class="eq-curve" width="720" height="252" aria-label="Curva de ganho por frequência e espectro do áudio local"></canvas>
+    <p class="eq-hint tiny">20 Hz · 31 Hz · 125 Hz · 500 Hz · 2 kHz · 8 kHz · 20 kHz</p>
+    <div class="eq-simple"></div>
+    <div class="eq-advanced" hidden>
+      <p class="tiny">Arraste um nó para mover frequência e ganho. Use a roda sobre o nó para mudar o Q. Os mesmos ajustes estão disponíveis nos campos.</p>
+      <label class="eq-band-picker">Banda <select class="eq-band-select"></select></label>
+      <div class="eq-bands"></div>
+    </div>
+    <label class="eq-pre">Pré-ganho manual (dB) <input class="eq-preamp" type="number" min="-36" max="0" step=".5"></label>
+    <output class="eq-headroom"></output>
+  </div>
+  <div class="settings-card orbit-eq eq-apo-card" hidden>
+    <h3>EQ no Spotify</h3>
+    <p class="eq-apo-status tiny" role="status"></p>
+    <div class="eq-actions">
+      <label class="check"><input class="eq-apo-live" type="checkbox"> Aplicar a curva ao Spotify automaticamente</label>
+      <button type="button" class="chip eq-apo-now">Aplicar agora</button>
+      <button type="button" class="chip eq-apo-check">Verificar de novo</button>
+    </div>
+    <p class="tiny">O Equalizer APO atua na saída de som inteira do Windows, não só no Spotify. A curva só é aplicada depois que você liga esta opção.</p>
+  </div>
+  <div class="settings-card orbit-eq eq-quality-card" hidden>
+    <h3>Qualidade do áudio</h3>
+    <label class="eq-pre">Processamento <select class="eq-quality"><option value="high">Alta fidelidade · limitador com 4x de sobreamostragem</option><option value="balanced">Equilibrada · 2x</option><option value="light">Econômica · sem sobreamostragem</option></select></label>
+    <div class="eq-actions"><button type="button" class="chip eq-optimize-spotify" hidden>Otimizar qualidade no Spotify</button></div>
+    <p class="tiny">No Spotify, escolha Muito alta em Configurações → Qualidade do áudio e desligue Normalizar volume para manter a dinâmica original.</p>
+  </div>
+  <div class="settings-card orbit-eq">
+    <h3>Perfis</h3>
+    <form class="eq-profile-form">
+      <select class="eq-context" aria-label="Contexto do perfil"><option value="fone">Fone</option><option value="artista">Artista</option><option value="gênero">Gênero</option></select>
+      <input class="eq-profile-name" aria-label="Nome do perfil" maxlength="80" placeholder="Nome">
+      <button type="submit" class="chip">Salvar perfil</button>
+    </form>
+    <div class="eq-actions">
+      <select class="eq-profiles" aria-label="Perfis salvos"></select>
+      <button class="chip eq-load" type="button">Carregar</button><button class="chip eq-delete" type="button">Remover</button>
+      <label class="check"><input class="eq-artist" type="checkbox"> Alternar pelo artista no player local</label>
+    </div>
+    <div class="eq-actions">
+      <button type="button" class="chip eq-export">Exportar JSON</button><button type="button" class="chip eq-apo">Exportar para Equalizer APO</button>
+      <label class="chip studio-upload">Importar JSON, APO ou AutoEq<input type="file" class="eq-file" accept=".json,.txt,.apo,text/plain,application/json"></label>
+    </div>
+  </div>
+  <div class="settings-card orbit-eq">
+    <h3>Companhia</h3>
+    <form class="eq-ask">
+      <input type="text" maxlength="240" aria-label="Pedido de equalização" placeholder="Quero mais quente" required>
+      <button class="chip" type="submit">Propor ajustes</button>
+    </form>
+    <div class="eq-candidate eq-actions" hidden><button type="button" class="chip eq-accept">Aplicar curva proposta</button><button type="button" class="chip eq-discard">Descartar</button></div>
+    <p class="eq-feedback tiny" role="status"></p>
+  </div>
+</section>

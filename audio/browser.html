@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visualizador de áudio do ORBIT</title>
+<style>
+  :root{color-scheme:dark;font:15px/1.5 system-ui,sans-serif;background:#090b10;color:#e7ebf4}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center}
+  main{width:min(760px,calc(100% - 36px));margin:24px auto}
+  h1{margin:0 0 14px;font-size:clamp(22px,4vw,32px);letter-spacing:-.03em}
+  .stage{background:radial-gradient(ellipse at center,#122038 0,#0c111b 65%,#080a0e 100%);border:1px solid #293249;border-radius:16px;overflow:hidden}
+  canvas{display:block;width:100%;height:clamp(220px,55vh,520px)}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  button{font:inherit;color:inherit;background:#151d2b;border:1px solid #36425b;border-radius:8px;padding:7px 12px;cursor:pointer}
+  button[aria-pressed=true]{background:#91acf0;color:#0b1224;border-color:#91acf0}
+  button:focus-visible{outline:2px solid #e2edff;outline-offset:2px}
+  p{max-width:68ch;color:#b7c3d9}
+  [hidden]{display:none!important}
+</style>
+<main>
+  <h1>Visualizador de áudio do ORBIT</h1>
+  <div class="stage"><canvas aria-hidden="true"></canvas></div>
+  <nav aria-label="Modo do visualizador">
+    <button type="button" data-mode="waves" aria-pressed="true">Ondas</button>
+    <button type="button" data-mode="neurons" aria-pressed="false">Neurônios</button>
+    <button type="button" data-mode="terrain" aria-pressed="false">Relevo</button>
+    <button type="button" data-mode="hifi" aria-pressed="false">Hi-Fi</button>
+  </nav>
+  <button type="button" id="overlay" aria-pressed="false">Abrir janela transparente</button>
+  <button type="button" id="pip" aria-pressed="false">Abrir janela flutuante</button>
+  <p class="pip-error" role="status" hidden></p>
+  <p id="audio-status" role="status">Conectando à saída padrão do Windows…</p>
+  <button type="button" id="retry" hidden>Reconectar áudio</button>
+</main>
+<script>
+__ORBIT_AUDIO_SCRIPT__
+</script>
+</html>

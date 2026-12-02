@@ -1,0 +1,129 @@
+<section class="page orbit-settings" data-page="settings" aria-labelledby="orbit-settings-title" hidden>
+  <header class="settings-header"><span class="settings-header-icon" data-icon="settings" aria-hidden="true"></span><h1 id="orbit-settings-title">Configurações</h1></header>
+  <div class="settings-layout">
+    <nav class="settings-nav" aria-label="Categorias das configurações">
+      <button type="button" data-settings-tab="audio" aria-pressed="true"><span data-icon="volume"></span>Áudio</button>
+      <button type="button" data-settings-tab="eq" aria-pressed="false"><span data-icon="chart"></span>Equalizador</button>
+      <button type="button" data-settings-tab="appearance" aria-pressed="false"><span data-icon="spark"></span>Aparência</button>
+      <button type="button" data-settings-tab="visual" aria-pressed="false"><span data-icon="disc"></span>Visualizador</button>
+      <button type="button" data-settings-tab="floating" aria-pressed="false"><span data-icon="pip"></span>Janela flutuante</button>
+      <button type="button" data-settings-tab="performance" aria-pressed="false"><span data-icon="chart"></span>Desempenho</button>
+      <button type="button" data-settings-tab="general" aria-pressed="false"><span data-icon="spark"></span>Geral</button>
+      <button type="button" data-settings-tab="spotify" aria-pressed="false"><span data-icon="spotify"></span>Spotify</button>
+      <button type="button" data-settings-tab="advanced" aria-pressed="false"><span data-icon="settings"></span>Avançado</button>
+    </nav>
+    <div class="settings-content">
+      <p class="settings-feedback" role="status" hidden></p>
+      <section data-settings-panel="audio" aria-labelledby="orbit-settings-audio">
+        <h2 id="orbit-settings-audio">Áudio</h2>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Volume da música</strong><small>Ajusta o player em uso.</small></span><span class="settings-range"><input type="range" min="0" max="100" data-settings-player="volume" disabled><output data-settings-value="volume">—</output></span></label>
+          <label class="settings-row"><span><strong>Volume da companhia</strong><small>Voz e beeps.</small></span><input type="range" min="0" max="1" step="0.01" data-setting="voiceVolume"></label>
+          <label class="settings-row"><span><strong>Volume da revelação</strong><small>Som de preparação ao encerrar uma sessão.</small></span><input type="range" min="0" max="0.8" step="0.01" data-setting="revealVolume"></label>
+        </div>
+        <h3>Companhia</h3>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Modo de voz</strong><small>Escolha como a companhia responde.</small></span><select data-setting="voiceMode"><option value="beeps">Beeps</option><option value="speech">Voz do sistema</option><option value="piper">Voz local baixada</option><option value="silent">Só texto</option></select></label>
+          <label class="settings-row"><span><strong>Velocidade da fala</strong><small>Voz do sistema e motores de voz locais.</small></span><span class="settings-range"><input type="range" min="0.5" max="2" step="0.05" data-setting="voiceRate"><output data-setting-value="voiceRate" data-unit="×"></output></span></label>
+          <label class="settings-row"><span><strong>Tom dos beeps</strong><small>Frequência base dos sons da companhia.</small></span><span class="settings-range"><input type="range" min="180" max="1400" step="10" data-setting="beepPitch"><output data-setting-value="beepPitch" data-unit=" Hz"></output></span></label>
+        </div>
+        <h3>Transições e som</h3>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Normalizar volume</strong><small>Equilibra o volume entre faixas no Spotify.</small></span><input class="settings-switch" type="checkbox" data-settings-spotify="normalize" disabled></label>
+          <label class="settings-row"><span><strong>Áudio mono</strong><small>Combina os canais esquerdo e direito.</small></span><input class="settings-switch" type="checkbox" data-settings-spotify="mono" disabled></label>
+          <label class="settings-row"><span><strong>Transição gradual</strong><small>Sobrepõe o fim de uma faixa ao começo da próxima.</small></span><input class="settings-switch" type="checkbox" data-settings-spotify="crossfade" disabled></label>
+          <label class="settings-row"><span><strong>Reprodução sem intervalos</strong><small>Mantém a continuidade entre faixas compatíveis.</small></span><input class="settings-switch" type="checkbox" data-settings-spotify="gapless" disabled></label>
+          <div class="settings-row"><span><strong>Equalizador e duração da transição</strong><small>Abra os controles completos no Spotify.</small></span><button class="chip" data-settings-native>Abrir Spotify</button></div>
+        </div>
+      </section>
+      <!-- ORBIT_APPEARANCE -->
+      <!-- ORBIT_EQ -->
+      <section data-settings-panel="visual" aria-labelledby="orbit-settings-visual" hidden>
+        <h2 id="orbit-settings-visual">Visualizador</h2>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Modo ativo</strong><small>Também muda o desenho na janela flutuante.</small></span><select data-setting="mode"><option value="cd">Compact disc</option><option value="vinyl">Vinil</option><option value="waves">Ondas</option><option value="art">Capa</option><option value="neurons">Neurônios</option><option value="terrain">Relevo</option><option value="hifi">Hi-Fi</option><option value="orbit">Órbitas</option><option value="halo">Halo</option><option value="dots">Matriz de pontos</option></select></label>
+          <label class="settings-row"><span><strong>Cores da capa</strong><small>Extrai o tom dos efeitos compatíveis da arte do álbum.</small></span><input class="settings-switch" type="checkbox" data-setting="visualAuto"></label>
+          <label class="settings-row"><span><strong>Cor personalizada</strong><small>Escolher uma cor desliga a paleta automática.</small></span><input type="color" data-setting="accent"></label>
+          <label class="settings-row"><span><strong>Velocidade do disco</strong><small>Segundos por volta do CD e do vinil.</small></span><span class="settings-range"><input type="range" min="8" max="40" step="1" data-setting="speed"><output data-setting-value="speed" data-unit=" s"></output></span></label>
+        </div>
+        <h3>Resposta ao som</h3>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Reagir a</strong><small>Seleciona a parte da música que ganha destaque.</small></span><select data-setting="visualFocus"><option value="auto">Automático</option><option value="bass">Graves</option><option value="drums">Bateria</option><option value="melody">Melodia</option></select></label>
+          <label class="settings-row"><span><strong>Sensibilidade</strong><small>Define o quanto os efeitos se movem com o sinal.</small></span><span class="settings-range"><input type="range" min="0.5" max="2" step="0.05" data-setting="visualGain"><output data-setting-value="visualGain" data-unit="×"></output></span></label>
+          <label class="settings-row"><span><strong>Suavizar reação</strong><small>Interpola os movimentos entre batidas. Desligue para uma resposta mais seca.</small></span><input class="settings-switch" type="checkbox" data-setting="visualSmooth"></label>
+        </div>
+      </section>
+      <section data-settings-panel="floating" aria-labelledby="orbit-settings-floating" hidden>
+        <h2 id="orbit-settings-floating">Janela flutuante</h2>
+        <div class="settings-card settings-list">
+          <div class="settings-row"><span><strong>Visualizador sobre os apps</strong><small data-pip-help>No Windows, arraste o desenho para mover. Clique com o botão direito para fechar.</small></span><button type="button" class="chip orbit-pip-button" data-cmd="pip" aria-pressed="false"><span data-icon="pip"></span><span data-pip-label>Abrir janela</span></button></div>
+          <label class="settings-row" data-native-overlay><span><strong>Tipo de janela</strong><small>A janela do Windows usa transparência. O modo do navegador tem moldura própria.</small></span><select data-setting="pipBackend"><option value="windows">Transparente · Windows</option><option value="browser">Picture-in-Picture do navegador</option></select></label>
+          <label class="settings-row"><span><strong>Tamanho inicial</strong><small>Aplicado ao abrir a janela.</small></span><select data-setting="pipSize"><option value="compact">Compacta</option><option value="roomy">Ampla</option><option value="large">Grande</option></select></label>
+          <label class="settings-row" data-native-overlay><span><strong>Canto inicial</strong><small>Usado quando não há posição salva.</small></span><select data-setting="pipCorner"><option value="bottom-right">Inferior direito</option><option value="bottom-left">Inferior esquerdo</option><option value="top-right">Superior direito</option><option value="top-left">Superior esquerdo</option></select></label>
+          <label class="settings-row" data-native-overlay><span><strong>Lembrar onde deixei a janela</strong><small>Salva a posição depois que você termina de arrastar.</small></span><input class="settings-switch" type="checkbox" data-setting="pipRemember"></label>
+          <label class="settings-row" data-native-overlay><span><strong>Quadros da janela transparente</strong><small>Um limite menor reduz o trabalho do Windows.</small></span><select data-setting="pipRate"><option value="15">15 FPS</option><option value="24">24 FPS</option><option value="30">30 FPS</option></select></label>
+        </div>
+        <h3>Ilha</h3>
+        <div class="settings-card settings-list">
+          <div class="settings-row" data-native-island><span><strong>Ilha na área de trabalho</strong><small>Janela do Windows com capa, controles e progresso. Arraste para qualquer tela. Clique no × ou com o botão direito para fechar.</small></span><button type="button" class="chip" data-cmd="island-native">Abrir ou fechar</button></div>
+          <label class="settings-row" data-native-island><span><strong>Mostrar a ilha ao minimizar o Spotify</strong><small>A ilha abre sozinha quando a janela do Spotify some e fecha quando ela volta.</small></span><input class="settings-switch" type="checkbox" data-setting="islandAuto"></label>
+        </div>
+        <h3>Aparência</h3>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Brilho</strong><small>Intensidade do brilho suave em torno do desenho.</small></span><span class="settings-range"><input type="range" min="0" max="1" step="0.05" data-setting="pipGlow"><output data-setting-value="pipGlow" data-unit="%"></output></span></label>
+          <label class="settings-row"><span><strong>Capa no centro</strong><small>Disponível em Órbitas, Halo e Matriz de pontos.</small></span><input class="settings-switch" type="checkbox" data-setting="pipCover"></label>
+          <label class="settings-row"><span><strong>Nome da faixa</strong><small>Mostra o título abaixo do desenho quando ligado.</small></span><input class="settings-switch" type="checkbox" data-setting="pipTrack"></label>
+        </div>
+        <div class="settings-row" data-pip-browser hidden><span><strong>Visualizador da saída do Windows</strong><small>Abre também no Chrome ou Edge.</small></span><a class="settings-link" href="http://127.0.0.1:43822/" target="_blank" rel="noopener noreferrer">Abrir no navegador</a></div>
+      </section>
+      <section data-settings-panel="performance" aria-labelledby="orbit-settings-performance" hidden>
+        <h2 id="orbit-settings-performance">Desempenho</h2>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Modo leve</strong><small>Reduz a resolução e o detalhe dos efeitos. Desligue para ter mais nitidez.</small></span><input class="settings-switch" type="checkbox" data-setting="lite"></label>
+          <label class="settings-row"><span><strong>Limite de quadros</strong><small>Vale para o visualizador e a janela flutuante do ORBIT.</small></span><select data-setting="visualRate"><option value="auto">Automático</option><option value="24">24 FPS</option><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label>
+          <label class="settings-row"><span><strong>Resolução do visualizador</strong><small>Automática segue o Modo leve. Os níveis manuais ajustam a resolução da cena principal.</small></span><select data-setting="visualQuality"><option value="auto">Automática</option><option value="low">Econômica</option><option value="balanced">Equilibrada</option><option value="high">Nítida</option></select></label>
+          <label class="settings-row"><span><strong>Movimento e efeitos</strong><small>Controla as animações do ORBIT, inclusive a reação do visualizador.</small></span><input class="settings-switch" type="checkbox" data-setting="motion"></label>
+          <label class="settings-row"><span><strong>Animação do mapa neural</strong><small>Controla os movimentos do mapa de gostos.</small></span><input class="settings-switch" type="checkbox" data-setting="neuroEffects"></label>
+        </div>
+      </section>
+      <section data-settings-panel="general" aria-labelledby="orbit-settings-general" hidden>
+        <h2 id="orbit-settings-general">Geral</h2>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Abrir junto do Spotify</strong><small>Carrega a interface do ORBIT ao iniciar o Spotify.</small></span><input class="settings-switch" type="checkbox" data-setting="openOnStartup"></label>
+          <label class="settings-row"><span><strong>Tela ao abrir</strong><small>Página inicial do ORBIT.</small></span><select data-setting="startupPage"><option value="home">Início</option><option value="listen">Visualizador</option><option value="lyrics">Letras</option><option value="library">Biblioteca</option></select></label>
+          <label class="settings-row"><span><strong>Animação do cometa</strong><small>Mostra a abertura na próxima vez que o ORBIT iniciar.</small></span><input class="settings-switch" type="checkbox" data-setting="introEnabled"></label>
+          <label class="settings-row"><span><strong>Entrada do cometa</strong><small>Canto de origem da animação.</small></span><select data-setting="introCorner"><option value="bottom-right">Inferior direito</option><option value="bottom-left">Inferior esquerdo</option><option value="top-right">Superior direito</option><option value="top-left">Superior esquerdo</option></select></label>
+        </div>
+        <h3>Encerramento de sessão</h3>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>O que revelar</strong><small>Mostra a faixa ou o álbum mais ouvido na sessão.</small></span><select data-setting="revealType"><option value="track">Faixa</option><option value="album">Álbum</option></select></label>
+          <label class="settings-row"><span><strong>Tempo de preparação</strong><small>Duração da animação antes da revelação.</small></span><span class="settings-range"><input type="range" min="2000" max="8000" step="100" data-setting="revealDuration"><output data-setting-value="revealDuration" data-unit=" s"></output></span></label>
+          <label class="settings-row"><span><strong>Som da revelação</strong><small>Toca a preparação no fim da sessão.</small></span><input class="settings-switch" type="checkbox" data-setting="revealSound"></label>
+          <label class="settings-row"><span><strong>Reproduzir o trecho da sessão</strong><small>Inicia o trecho automaticamente depois da revelação.</small></span><input class="settings-switch" type="checkbox" data-setting="revealAuto"></label>
+          <div class="settings-row"><span><strong>Personalização</strong><small>Capas, cores, cometa e avatar.</small></span><button type="button" class="chip" data-tab="atelier">Personalizar</button></div>
+          <div class="settings-row"><span><strong>Companhia e vozes</strong><small>Provedores de IA e vozes locais.</small></span><button type="button" class="chip" data-tab="connect">Conexões</button></div>
+        </div>
+      </section>
+      <section data-settings-panel="spotify" aria-labelledby="orbit-settings-spotify" hidden>
+        <h2 id="orbit-settings-spotify">Spotify</h2>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Modo aleatório</strong><small>Embaralha a fila atual quando ligado.</small></span><input class="settings-switch" type="checkbox" data-settings-player="shuffle" disabled></label>
+          <label class="settings-row"><span><strong>Repetição</strong><small>Repete a fila ou a faixa em reprodução.</small></span><select data-settings-player="repeat" disabled><option value="">Indisponível</option><option value="0">Desligada</option><option value="1">Fila</option><option value="2">Faixa</option></select></label>
+          <label class="settings-row"><span><strong>Qualidade do streaming</strong><small>As opções dependem da sua conta e do cliente.</small></span><select data-settings-spotify="streaming" disabled><option value="">Indisponível</option><option value="0">Automática</option><option value="1">Baixa</option><option value="2">Normal</option><option value="3">Alta</option><option value="4">Muito alta</option><option value="5" hidden>Sem perdas</option></select></label>
+          <label class="settings-row"><span><strong>Qualidade dos downloads</strong><small>Define a qualidade para os próximos downloads.</small></span><select data-settings-spotify="download" disabled><option value="">Indisponível</option><option value="0">Automática</option><option value="1">Baixa</option><option value="2">Normal</option><option value="3">Alta</option><option value="4">Muito alta</option><option value="5" hidden>Sem perdas</option></select></label>
+          <label class="settings-row"><span><strong>Ajustar qualidade automaticamente</strong><small>Reduz a qualidade quando a conexão oscila.</small></span><input class="settings-switch" type="checkbox" data-settings-spotify="autoQuality" disabled></label>
+          <label class="settings-row"><span><strong>Automix</strong><small>Usa transições automáticas nas playlists compatíveis.</small></span><input class="settings-switch" type="checkbox" data-settings-spotify="automix" disabled></label>
+          <div class="settings-row"><span><strong>Preferências do Spotify</strong><small>Conta, dispositivo, downloads e opções adicionais.</small></span><button class="chip" data-settings-native>Abrir Spotify</button></div>
+        </div>
+      </section>
+      <section data-settings-panel="advanced" aria-labelledby="orbit-settings-advanced" hidden>
+        <h2 id="orbit-settings-advanced">Avançado</h2>
+        <div class="settings-card settings-list">
+          <label class="settings-row"><span><strong>Usar áudio do Windows</strong><small>Faz os efeitos reagirem à saída de som em tempo real quando o serviço de áudio do ORBIT estiver disponível.</small></span><input class="settings-switch" type="checkbox" data-setting="visualWindowsAudio"></label>
+          <label class="settings-row"><span><strong>Usar análise do Spotify</strong><small>Usa os dados disponíveis da faixa quando a captura de som não está ativa.</small></span><input class="settings-switch" type="checkbox" data-setting="visualAnalysis"></label>
+          <div class="settings-row"><span><strong>Fonte ativa do visualizador</strong><small data-visual-diagnostic>Abra o visualizador para iniciar a captura.</small></span><button type="button" class="chip" data-tab="listen">Ir ao visualizador</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

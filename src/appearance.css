@@ -1,0 +1,262 @@
+/* Overrides set in Configurações → Aparência. Unset values use the bento skin. */
+.orbit-app[data-look-rail]{
+  --ink:var(--look-ink,#f5f5f5);
+  --ink-2:var(--look-muted,#b8b8b8);
+  --ink-3:var(--look-faint,#939393);
+  color:var(--ink);
+  font-family:var(--look-font,system-ui,-apple-system,"Segoe UI",sans-serif);
+  font-size:calc(14px * var(--look-type-scale,1));
+}
+.orbit-app[data-look-bg=true]{background:var(--bg)}
+.orbit-app[data-look-wallpaper]:not([data-look-wallpaper=off]){
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--bg) calc(100% - var(--look-wallpaper-strength,28%)),transparent) 0 100%),
+    var(--look-wallpaper);
+  background-position:center;
+  background-size:100% 100%,cover;
+}
+.orbit-app[data-look-wallpaper=contain]{background-size:100% 100%,contain;background-repeat:no-repeat}
+.orbit-app[data-look-wallpaper=repeat]{background-size:100% 100%,auto 54%;background-repeat:no-repeat,repeat}
+.orbit-app .search-form{background:var(--look-search,var(--surface-2));border-width:var(--look-border-size,1px)}
+.orbit-app .player-bar{border-width:var(--look-border-size,1px)}
+.orbit-app .transport .play{background:var(--look-transport,var(--ink));color:var(--look-transport-ink,#121212)}
+.orbit-app .transport .play:hover{background:var(--look-transport,#fff)}
+.orbit-app .rail button:hover [data-icon],.orbit-app button.icon-button:hover,.orbit-app button.chip:hover{background:var(--look-hover,#ffffff10)}
+.orbit-app :is(.settings-card,.tile,.rail,.collection-card){border-width:var(--look-border-size,1px)}
+.orbit-app :is(.settings-card,.tile,.collection-card){box-shadow:0 15px 32px -18px rgb(0 0 0 / var(--look-card-shadow,0%))}
+.orbit-app[data-look-text-size=true] .page-title h1{font-size:calc(clamp(24px,3vw,36px) * var(--look-type-scale,1))}
+.orbit-app[data-look-text-size=true] .rail :is(.rail-main,.rail-mid,.rail-sub){font-size:calc(14px * var(--look-type-scale,1))}
+.orbit-app[data-look-text-size=true] .rail .rail-main{font-size:calc(15px * var(--look-type-scale,1))}
+.orbit-app[data-look-text-size=true] .rail .rail-sub{font-size:calc(13px * var(--look-type-scale,1))}
+.orbit-app[data-look-text-size=true] :is(.music-search,.collection-title,.playing-title){font-size:calc(14px * var(--look-type-scale,1))}
+.orbit-app[data-look-text-size=true] :is(.collection-subtitle,.playing-artist,.tile-meta,.subtitle,.tiny){font-size:calc(12px * var(--look-type-scale,1))}
+.orbit-app[data-look-cover-radius=true] :is(.collection-art,.now-cover,.playing-art,.playing-art img,.lyrics-cover,.collection-cover .collection-art){border-radius:var(--look-cover-radius,var(--r-md))}
+.orbit-app[data-look-stage-size=true] .page-listen .stage{width:min(100%,calc(490px * var(--look-stage-size,1)),max(240px,calc(100dvh - 385px)))}
+.orbit-app .stage{
+  background:radial-gradient(ellipse at 50% 47%,color-mix(in srgb,
+    var(--visual-color,var(--accent)) calc(13% * var(--look-stage-light,1)),var(--look-stage-bg,#0b0e12)),transparent 65%);
+}
+.orbit-app:is([data-mode=cd],[data-mode=vinyl]) .stage{background:var(--look-stage-bg,none)}
+.orbit-app .avatar{width:min(100%,var(--look-avatar-size,290px))}
+.orbit-app .intro-layer{background:var(--look-intro-bg,#000)}
+.orbit-app .comet-symbol{color:var(--look-intro-mark,var(--accent));scale:var(--look-comet-size,1)}
+.orbit-app .reveal-layer{background:var(--look-reveal-bg,#000);color:var(--look-reveal-ink,#f5f5f5)}
+.orbit-app[data-look-reveal-art=true] .reveal-cover-wrap{width:min(32vh,var(--look-reveal-art,260px));height:auto;aspect-ratio:1}
+.orbit-app[data-look-reveal-light=true] .reveal-gradient{filter:opacity(var(--look-reveal-light,100%))}
+.orbit-app[data-look-wordmark=false] .brand-word,
+.orbit-app[data-look-rail-labels=false] .rail-heading,
+.orbit-app[data-look-version=false] .environment,
+.orbit-app[data-look-clock=false] .session-clock{display:none}
+
+@media(min-width:801px){
+  .orbit-app[data-look-rail=normal]{--rail-w:var(--look-rail-size,232px)}
+  .orbit-app[data-look-rail=icons]{--rail-w:74px}
+  .orbit-app[data-look-rail=icons] .brand{justify-content:center;padding-inline:0}
+  .orbit-app[data-look-rail=icons] .rail :is(.brand-word,.nav-label,.rail-heading,.rail-bottom){display:none}
+  .orbit-app[data-look-rail=icons] .rail button{justify-content:center;padding-inline:0}
+  .orbit-app[data-look-rail]{--dock-h:var(--look-dock-size,80px)}
+}
+@media(min-width:801px) and (max-width:1100px){
+  .orbit-app[data-look-rail=normal]{--rail-w:min(var(--look-rail-size,200px),27vw)}
+}
+.orbit-app[data-look-dock=wide] .player-bar{left:var(--gap);right:var(--gap)}
+.orbit-app[data-look-dock=flush] .player-bar{left:0;right:0;bottom:0;border-radius:0}
+.orbit-app[data-look-card=wide] .collection-card .collection-art{aspect-ratio:16/10}
+.orbit-app[data-look-card=portrait] .collection-card .collection-art{aspect-ratio:4/5}
+
+.orbit-app .brand{gap:11px;min-height:46px}
+.orbit-app .rail .brand-button,.orbit-app .studio-logo-button{
+  display:grid;place-items:center;flex:none;
+  width:max(40px,var(--look-mark-size,30px));height:40px;
+  padding:0;border:0;border-radius:var(--r-md);background:transparent;color:var(--ink);
+  overflow:visible;
+}
+.orbit-app .rail .brand-button:hover,.orbit-app .studio-logo-button:hover{background:var(--look-hover,#ffffff14)}
+.orbit-app .brand-mark{
+  display:grid;place-items:center;position:relative;flex:none;overflow:visible;
+  width:var(--studio-mark-size,var(--look-mark-size,30px));height:var(--studio-mark-size,var(--look-mark-size,30px));
+  border:0;transform:none;border-radius:0;
+  pointer-events:none;
+}
+.orbit-app .brand-mark:before,.orbit-app .brand-mark:after{content:none}
+.orbit-app .mark-art{position:relative;display:block;width:100%;height:100%;isolation:isolate}
+.orbit-app .mark-art img{width:100%;height:100%;object-fit:contain}
+.orbit-app .mark-art:before,.orbit-app .mark-art:after{position:absolute;pointer-events:none}
+.orbit-app [data-shape]{--mark-a:#54e8ff;--mark-b:#f49a4d;--mark-c:#4a2dcb}
+.orbit-app [data-shape=gel]{--mark-a:#90ffe9;--mark-b:#a68df5;--mark-c:#534795}
+.orbit-app [data-shape=flare]{--mark-a:#ffab59;--mark-b:#f6595f;--mark-c:#4e1c67}
+.orbit-app [data-shape=halo]{--mark-a:#a9daff;--mark-b:#e5eeff;--mark-c:#455e8e}
+.orbit-app [data-shape=gem]{--mark-a:#8cfff0;--mark-b:#546bf4;--mark-c:#5032a0}
+.orbit-app [data-shape=pearl]{--mark-a:#e1fff5;--mark-b:#f4c8d9;--mark-c:#546897}
+.orbit-app [data-shape=vortex]{--mark-a:#cee28d;--mark-b:#6aa7f5;--mark-c:#342557}
+.orbit-app [data-shape=prism]{--mark-a:#fd91c6;--mark-b:#bdec74;--mark-c:#713fa6}
+.orbit-app [data-shape=bloom]{--mark-a:#ffd6a1;--mark-b:#ff6c92;--mark-c:#633ab1}
+.orbit-app [data-shape=pixel]{--mark-a:#8afb93;--mark-b:#2d824d;--mark-c:#173b3c}
+.orbit-app[data-look-tint=accent] [data-shape]{
+  --mark-a:var(--accent);--mark-b:color-mix(in srgb,var(--accent),white 55%);
+  --mark-c:color-mix(in srgb,var(--accent),black 58%);
+}
+.orbit-app[data-look-tint=custom] [data-shape]{
+  --mark-a:var(--look-logo-a,#72efff);--mark-b:var(--look-logo-b,#ec9645);
+  --mark-c:color-mix(in srgb,var(--mark-a),#190023 58%);
+}
+.orbit-app[data-lite=false] .brand-button .mark-art{
+  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--mark-a) var(--look-mark-glow,32%),transparent))
+}
+.orbit-app [data-shape=planet] .mark-art{
+  width:72%;height:72%;border:1.6px solid currentColor;color:var(--ink);
+  border-radius:50%;rotate:-35deg
+}
+.orbit-app [data-shape=planet] .mark-art:before{content:"";inset:26% -25%;border:1.3px solid currentColor;border-radius:50%}
+.orbit-app [data-shape=planet] .mark-art:after{content:"";width:24%;aspect-ratio:1;right:-29%;top:38%;border-radius:50%;background:var(--accent)}
+.orbit-app[data-look-tint=custom] [data-shape=planet] .mark-art{color:var(--mark-a)}
+.orbit-app[data-look-tint=custom] [data-shape=planet] .mark-art:after{background:var(--mark-b)}
+.orbit-app [data-shape=eclipse] .mark-art{
+  border-radius:50%;
+  background:radial-gradient(ellipse at 50% 60%,#fff 0 15%,#fff9b6 21%,var(--mark-b) 28%,#741834 35%,transparent 43%),
+    radial-gradient(ellipse at 50% 28%,#030306 0 36%,#090723 47%,var(--mark-c) 59%,var(--mark-a) 72%,transparent 77%);
+}
+.orbit-app [data-shape=gel] .mark-art{
+  border-radius:34% 44% 39% 41%/40% 44% 47% 49%;rotate:14deg;
+  background:radial-gradient(ellipse at 28% 18%,#edfff7bd,transparent 24%),
+    radial-gradient(ellipse at 61% 60%,var(--mark-b) 17%,transparent 61%),
+    conic-gradient(from 23deg,#bdfac9,var(--mark-a),#4db8f2,#303355,#ffd299,var(--mark-a),var(--mark-c),#bdfac9);
+  box-shadow:inset 1px 2px 3px #fff7,inset -3px -2px 4px #201136aa;
+}
+.orbit-app[data-look-tint]:not([data-look-tint=original]) [data-shape=gel] .mark-art{
+  background:radial-gradient(ellipse at 28% 18%,#edfff7bd,transparent 24%),
+    radial-gradient(ellipse at 61% 60%,var(--mark-b) 17%,transparent 61%),
+    conic-gradient(from 23deg,var(--mark-a),var(--mark-c),var(--mark-b),var(--mark-a),var(--mark-c),var(--mark-a));
+}
+.orbit-app [data-shape=gel] .mark-art:after{
+  content:"";inset:0;border-radius:inherit;
+  background:conic-gradient(from -24deg,#22182b99,transparent 15%,var(--mark-a) 24%,#fff8 27%,transparent 38%,#281c3dbb 53%,var(--mark-b) 66%,transparent 78%,#271a4799);
+  mask:radial-gradient(transparent 53%,#000 81%);
+}
+.orbit-app [data-shape=spectrum] .mark-art{
+  border-radius:50%;
+  background:linear-gradient(105deg,#fa2e43 6%,#ffad4c 24%,#fff367 36%,#69ef7f 51%,#3be0ff 66%,#5262fa 79%,#a241e2 94%);
+  mask:radial-gradient(transparent 17%,#000 32% 67%,transparent 73%);
+}
+.orbit-app[data-look-tint]:not([data-look-tint=original]) [data-shape=spectrum] .mark-art{
+  background:linear-gradient(105deg,var(--mark-c),var(--mark-a),#fff,var(--mark-b),var(--mark-c))
+}
+.orbit-app [data-shape=flare] .mark-art{
+  border-radius:42% 54% 52% 50%;rotate:-35deg;overflow:hidden;
+  background:radial-gradient(ellipse at 41% 44%,#f5ffff 3%,#b1edfb 23%,transparent 60%),
+    repeating-linear-gradient(28deg,transparent 0 3%,#e93f579c 4% 5%,#ffe1b49a 6%,transparent 7% 12%),
+    conic-gradient(from 43deg,var(--mark-c),#223365,var(--mark-b),var(--mark-a),var(--mark-b),var(--mark-c),#090e19,var(--mark-c));
+}
+.orbit-app [data-shape=flare] .mark-art:after{
+  content:"";inset:0;
+  background:repeating-linear-gradient(11deg,transparent 0 1%,#edfbff7f 1.8%,transparent 2.8% 5%),
+    linear-gradient(153deg,#0a1222b5,transparent 27%,#f44c298f 43%,#dff9ffd0 54%,#43134b67 65%,#100f29a0 90%);
+}
+.orbit-app [data-shape=halo] .mark-art{
+  width:95%;height:95%;border-radius:50%;background:conic-gradient(from 16deg,#0c1321,var(--mark-b),var(--mark-a),#14131e,var(--mark-b),var(--mark-c),#0c1321);
+  mask:radial-gradient(transparent 36%,#000 41% 68%,transparent 73%);
+}
+.orbit-app [data-shape=gem] .mark-art{
+  clip-path:polygon(54% 0,92% 20%,99% 61%,60% 98%,15% 85%,0 52%,16% 16%);
+  background:conic-gradient(from 10deg at 48% 43%,#e5fffc,var(--mark-b),var(--mark-c),var(--mark-a),#163155,var(--mark-a),#e5fffc)
+}
+.orbit-app [data-shape=pearl] .mark-art{
+  width:92%;height:92%;border-radius:50%;
+  background:radial-gradient(at 30% 25%,#fff,var(--mark-a) 20%,var(--mark-b) 53%,var(--mark-c) 76%,#ecedff 98%);
+}
+.orbit-app [data-shape=vortex] .mark-art{
+  border-radius:50%;background:conic-gradient(transparent,var(--mark-a),var(--mark-c),var(--mark-b),transparent,var(--mark-a),var(--mark-c),var(--mark-b),transparent);
+  mask:radial-gradient(transparent 18%,#000 25% 42%,transparent 46% 51%,#000 55% 67%,transparent 73%);
+}
+.orbit-app [data-shape=prism] .mark-art{
+  clip-path:polygon(49% 2%,99% 91%,12% 97%,1% 79%);
+  background:conic-gradient(at 47% 55%,#f9e7ff,var(--mark-a),var(--mark-c),var(--mark-b),#f9e7ff);
+}
+.orbit-app [data-shape=bloom] .mark-art{
+  border-radius:38% 62% 34% 66%;rotate:41deg;
+  background:radial-gradient(at 48% 50%,#fff 3%,var(--mark-a) 21%,var(--mark-b) 47%,var(--mark-c) 69%,transparent 83%);
+}
+.orbit-app [data-shape=bloom] .mark-art:before{
+  content:"";z-index:-1;inset:0;border-radius:38% 62% 34% 66%;rotate:90deg;
+  background:inherit;
+}
+.orbit-app [data-shape=pixel] .mark-art{
+  clip-path:polygon(34% 0,66% 0,66% 16%,83% 16%,83% 33%,100% 33%,100% 66%,83% 66%,83% 83%,66% 83%,66% 100%,34% 100%,34% 83%,17% 83%,17% 66%,0 66%,0 33%,17% 33%,17% 16%,34% 16%);
+  background:radial-gradient(circle,var(--mark-a) 18%,var(--mark-c) 20% 35%,var(--mark-b) 36% 50%,var(--mark-a) 51%);
+}
+
+.orbit-app .appearance-studio{--studio-gap:16px;min-width:0}
+.orbit-app .studio-tabs,.orbit-app .studio-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.orbit-app .studio-tabs{margin-bottom:var(--studio-gap)}
+.orbit-app .studio-tabs .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.orbit-app .studio-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:var(--studio-gap);align-items:start}
+.orbit-app .studio-card,.orbit-app .studio-themes,.orbit-app .studio-logo-card{margin:0 0 var(--studio-gap)}
+.orbit-app .studio-columns .studio-card{margin:0}
+.orbit-app .studio-card h3,.orbit-app .studio-themes h3,.orbit-app .studio-logo-card h3{margin:0 0 8px}
+.orbit-app .studio-themes{container-type:inline-size}
+.orbit-app .studio-presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:13px}
+@container (max-width:550px){.orbit-app .studio-presets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:250px){.orbit-app .studio-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.orbit-app .studio-preset,.orbit-app .studio-shape{
+  display:grid;align-content:center;justify-items:center;gap:8px;min-width:0;position:relative;
+  padding:9px 6px;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink-2);
+  font-size:12px;text-align:center;overflow-wrap:anywhere;
+}
+.orbit-app .studio-preset:hover,.orbit-app .studio-shape:hover{background:var(--surface-3);color:var(--ink)}
+.orbit-app .studio-preset[aria-pressed=true],.orbit-app .studio-shape[aria-pressed=true]{border-color:var(--accent);color:var(--ink)}
+.orbit-app .studio-preset-palette{display:flex;gap:2px;width:min(100%,74px);height:22px;border-radius:6px;overflow:hidden}
+.orbit-app .studio-preset-palette i{flex:1;min-width:0}
+.orbit-app .studio-field,.orbit-app .studio-inline{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:var(--ink-2);font-size:calc(13px * var(--look-type-scale,1));
+}
+.orbit-app .studio-field{min-height:42px;padding-block:5px;border-bottom:1px solid var(--hair)}
+.orbit-app .studio-field select{
+  appearance:none;max-width:51%;min-width:0;min-height:32px;
+  padding:5px 25px 5px 9px;border:1px solid var(--hair);border-radius:var(--r-sm);
+  color:var(--ink);
+  background:
+    linear-gradient(45deg,transparent 50%,currentColor 50%) right 12px center / 4px 4px no-repeat,
+    linear-gradient(135deg,currentColor 50%,transparent 50%) right 8px center / 4px 4px no-repeat,
+    var(--surface-2);
+}
+.orbit-app .studio-field select:hover{border-color:var(--ink-3)}
+.orbit-app .studio-field select option{background:var(--bg);color:var(--ink)}
+.orbit-app .studio-field [type=color]{width:38px;height:29px;flex:none;padding:2px;border-radius:6px;border:1px solid var(--hair);background:var(--surface-2)}
+.orbit-app .studio-field .settings-range{min-width:0;flex:0 1 48%;align-items:center}
+.orbit-app .studio-field .settings-range input{min-width:32px;width:100%}
+.orbit-app .studio-field .settings-range output{min-width:50px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.orbit-app .studio-color{display:grid;grid-template-columns:minmax(0,1fr) 25px;align-items:center;gap:5px;border-bottom:1px solid var(--hair)}
+.orbit-app .studio-color .studio-field{border:0}
+.orbit-app .studio-revert{width:25px;height:25px;border:0;background:none;color:var(--ink-2);border-radius:5px}
+.orbit-app .studio-revert:hover:not(:disabled){background:var(--surface-3);color:var(--ink)}
+.orbit-app .studio-revert:disabled{visibility:hidden}
+.orbit-app .studio-logo-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,1.15fr);gap:22px}
+.orbit-app .studio-logo-stage{
+  display:grid;align-content:center;justify-items:center;gap:22px;text-align:center;min-height:210px;
+  border:1px solid var(--hair);border-radius:var(--r-md);
+  background:repeating-radial-gradient(circle at center,transparent 0 30px,var(--hair) 31px,transparent 32px 55px),
+    radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--bg) 72%);
+}
+.orbit-app .studio-logo-stage p{margin:0 6px 12px}
+.orbit-app .studio-logo-button{width:116px;height:116px;--studio-mark-size:calc(var(--look-mark-size,30px) * 2.55);border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--bg)}
+.orbit-app .studio-shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin:14px 0}
+.orbit-app .studio-shape{min-height:75px;--studio-mark-size:31px}
+.orbit-app .studio-shape-check{position:absolute;right:4px;top:3px;color:var(--accent);opacity:0;font-size:10px}
+.orbit-app .studio-shape[aria-pressed=true] .studio-shape-check{opacity:1}
+.orbit-app .studio-upload{cursor:pointer;position:relative;display:inline-flex;align-items:center}
+.orbit-app .studio-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.orbit-app .studio-upload:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.orbit-app .studio-wallpaper,.orbit-app .studio-lyrics{
+  border:1px solid var(--hair);border-radius:var(--r-md);min-height:92px;margin-bottom:12px;
+}
+.orbit-app .studio-wallpaper{background:linear-gradient(135deg,var(--surface-3),var(--bg))}
+.orbit-app:not([data-look-wallpaper=off]) .studio-wallpaper{
+  background:linear-gradient(color-mix(in srgb,var(--bg) calc(100% - var(--look-wallpaper-strength,28%)),transparent) 0 100%),var(--look-wallpaper) center/cover;
+}
+.orbit-app .studio-lyrics{display:grid;align-content:center;gap:5px;padding:12px;background:var(--look-lyrics-bg,#151817);text-align:var(--look-lyrics-align,left)}
+.orbit-app .studio-lyrics span{color:var(--look-lyrics-ink,#a1a9a2)}
+.orbit-app .studio-lyrics b{color:var(--look-lyrics-active,#fff);font-size:calc(20px * var(--look-lyrics-size,1))}
+.orbit-app .studio-css{display:block;width:100%;min-height:130px;resize:vertical;margin:10px 0 12px;font-family:ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg)}
+.orbit-app .studio-shortcut{margin-bottom:12px}
+@media(max-width:650px){.orbit-app .studio-logo-card{grid-template-columns:1fr}.orbit-app .studio-logo-stage{min-height:145px}}

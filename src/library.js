@@ -209,16 +209,35 @@ const OrbitLibrary=(()=>{
       nativeSearch(note);
       return note;
     }
+    function topResult(groups){
+      const fold=value=>String(value||'').toLocaleLowerCase().trim(),wanted=fold(query);
+      const items=groups.flatMap(group=>group.items);
+      return items.find(item=>item.kind==='artist'&&fold(item.title)===wanted)||items.find(item=>fold(item.title)===wanted)||
+        groups.find(group=>group.kind==='artist')?.items[0]||items[0];
+    }
+    function hero(item){
+      const card=make('button','search-hero');
+      card.type='button';card._orbitEntity=item;
+      card.dataset.library=item.kind==='track'?'play':'open';
+      card.disabled=item.kind==='track'&&!item.playable;
+      card.setAttribute('aria-label',(item.kind==='track'?orbitText('Tocar '):orbitText('Abrir '))+item.title);
+      const text=make('span','hero-text');
+      text.append(make('small','',orbitText('Melhor resultado')),make('b','',item.title),make('span','',item.artist||item.subtitle));
+      card.append(art(item,'hero-art'),text);
+      return card;
+    }
     function renderSearch(groups=searchGroups,issue=null,local=false){
       const target=$('.search-results');
       target.replaceChildren();
       target.removeAttribute('aria-busy');
       if(issue||local)target.append(searchNotice(issue,local));
       let count=0;
+      const best=type==='all'&&topResult(groups);
+      if(best)target.append(hero(best));
       for(const group of groups){
         if(!group.items.length)continue;
         count+=group.items.length;
-        const section=make('section','result-group');
+        const section=make('section','result-group result-'+group.kind);
         section.append(make('h2','',labels[group.kind]));
         const list=make('div');
         if(group.kind==='track')tracks(list,group.items);else cards(list,group.items);

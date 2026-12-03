@@ -257,3 +257,46 @@
     transform:translateY(-3px) scale(1.025) rotate(-1.3deg);
   }
 }
+
+.orbit-app[data-look-desktop=true] .studio-classic + .studio-field {margin:20px 0 8px}
+.orbit-app .studio-material-preview {
+  min-height:clamp(58px,7vw,92px);
+  border:1px solid var(--theme-edge);
+  border-radius:var(--r-sm);
+  background:var(--theme-scene,linear-gradient(125deg,var(--surface),var(--surface-2))) center / cover;
+}
+.orbit-app .studio-material-preview[data-plain=true] {background:var(--surface)}
+.orbit-app[data-look-desktop=true] .material-swatch {
+  background:var(--theme-materials) var(--material-position) / 400% 600% no-repeat;
+}
+.orbit-app[data-look-desktop=true][data-look-material=plain] .tile-now,
+.orbit-app[data-look-desktop=true]:not([data-look-material=theme]) .tile-now {background:var(--surface)}
+.orbit-app[data-look-desktop=true]:not([data-look-material=theme],[data-look-material=plain]) :is(.tile-now,.music-page > .page-title) {
+  position:relative;
+  isolation:isolate;
+}
+.orbit-app[data-look-desktop=true]:not([data-look-material=theme],[data-look-material=plain]) :is(.tile-now,.music-page > .page-title)::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:var(--theme-materials) var(--material-position) / 400% 600% no-repeat;
+  mask-image:linear-gradient(90deg,transparent 5%,#0001 27%,#0009 65%,#000 100%);
+}
+.orbit-app[data-look-desktop=true]:not([data-look-material=theme],[data-look-material=plain]) .music-page > .page-title {
+  padding:12px 16px;
+  border-radius:var(--r-sm);
+  background:var(--surface);
+}
+.orbit-app[data-look-desktop=true] .music-page > .page-title::before {opacity:.46}
+.orbit-app[data-look-theme=folio] :is(.page-title h1,.now-title,.section-heading h2) {
+  font-family:var(--look-font,Georgia,serif);font-weight:500;letter-spacing:-.025em;
+}
+.orbit-app[data-look-theme=cyanotype] :is(.tile-kicker,.stat-label,.now-open) {
+  font-family:var(--look-font,Consolas,monospace);font-variant-numeric:tabular-nums;
+}
+.orbit-app[data-look-theme=lagoon] .player-bar {
+  border-color:color-mix(in srgb,var(--ink) 18%,var(--surface));
+}

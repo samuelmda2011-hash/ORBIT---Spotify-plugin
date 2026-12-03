@@ -65,7 +65,7 @@ const OrbitUI=(()=>{
     const app=document.createElement('div');app.className='orbit-app';app.tabIndex=-1;app.setAttribute('role','dialog');app.setAttribute('aria-modal','true');app.setAttribute('aria-label','ORBIT');app.dataset.nativeFrame=String(Boolean(options.nativeFrame));app.dataset.page=page;app.lang=OrbitLocale.locale;app.innerHTML=ORBIT_MARKUP;OrbitLocale.markup(app);shadow.append(app);
     const $=s=>app.querySelector(s),$$=s=>[...app.querySelectorAll(s)];
     const pages=$('.pages'),views=new Map($$('[data-page]').map(element=>[element.dataset.page,element]));
-    const appearance=OrbitAppearance.mount(app,{signal:controller.signal,preferences:()=>settings,
+    const appearance=OrbitAppearance.mount(app,{desktop:!options.mobile,signal:controller.signal,preferences:()=>settings,
       commitPreferences(values){settings={...settings,...values};persist();apply();},
       motion:()=>visible&&settings.motion&&!motionPreference.matches,notify});
     const comfort=OrbitComfort.mount(app,{signal:controller.signal,enabled:()=>settings.motion&&!motionPreference.matches});
@@ -718,7 +718,13 @@ const OrbitUI=(()=>{
     });
     listen($('.voice-list'),'change',()=>{settings.voiceURI=$('.voice-list').value;persist();});listen($('.piper-list'),'change',()=>{piperVoice=$('.piper-list').value;settings.localVoice='';persist();apply();});
     listen($('.symbol-file'),'change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=await OrbitAssets.prepareSymbol(file);if(disposed)return;settings.symbolData=data;settings.symbol='custom';persist();apply();text('.symbol-info',orbitText('Símbolo preparado: transparência recortada, centralização e conversão para PNG.'));notify(orbitText('Símbolo preparado. Use Rever abertura para conferir.'));}catch(error){notify(error.message);}finally{e.target.value='';}});
-    listen($('.cover-file'),'change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await adapter.importFile({kind:'cover',file});}catch(error){notify(error.message);}finally{e.target.value='';}});
+    listen($('.cover-file'),'change',async e=>{
+      const input=e.currentTarget,file=input.files?.[0];
+      if(!file)return;
+      try{await adapter.importFile({kind:'cover',file});}
+      catch(error){notify(error.message);}
+      finally{input.value='';}
+    });
     listen($('.audio-file'),'change',async e=>{const input=e.currentTarget;const files=[...input.files||[]];if(!files.length)return;try{await adapter.importFile({kind:'audio',files});if(!disposed)tab('library');}catch(error){notify(error.message);}finally{input.value='';}});
     listen($('.beep-file'),'change',async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>1000000||!file.type.startsWith('audio/'))throw new Error(orbitText('Use um efeito de áudio de até 1 MB.'));const context=await voiceSound.unlock();if(!context)throw new Error(orbitText('Áudio personalizado indisponível neste navegador.'));const decoded=await context.decodeAudioData(await file.arrayBuffer());if(disposed)return;customBeep=decoded;text('.beep-name',file.name+orbitText(' · usado nesta abertura'));notify(orbitText('Beep importado. Os primeiros 90 ms serão usados no texto.'));}catch(error){notify(error.message);}finally{e.target.value='';}});
     listen(app,'keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(lyrics.exitFull())return;if(app.dataset.window==='minimized'){command('window-restore');return;}if(island.collapse())return;if(!$('.intro-layer').hidden)skipIntro();else if(!$('.reveal-layer').hidden){closeReveal();app.focus();}else options.onClose?.();}if(e.key==='Tab'){const scope=!$('.intro-layer').hidden?$('.intro-layer'):!$('.reveal-layer').hidden?$('.reveal-layer'):app;const focusables=[...scope.querySelectorAll('button,input,textarea,select')].filter(el=>!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');const first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(shadow.activeElement===first||shadow.activeElement===app)){e.preventDefault();last?.focus();}else if(!e.shiftKey&&(shadow.activeElement===last||shadow.activeElement===app)){e.preventDefault();first?.focus();}}});

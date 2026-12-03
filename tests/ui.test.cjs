@@ -1636,3 +1636,34 @@ test('Appearance changes persist and the keyboard escape disables custom rules',
   assert.equal(f.$('.orbit-app').style.getPropertyValue('--look-bg'),'#0c1423');
  }finally{f.close();}
 });
+test('Desktop themes remember the selection and let the user override it',()=>{
+ const f=fixture({settings:{accent:'#648ace'},locale:'en-US'});
+ try{
+  const openStudio=()=>{
+   f.click('.rail [data-tab=settings]');
+   f.click('[data-settings-tab=appearance]');
+  };
+  openStudio();
+  assert.equal(f.$('.studio-themes').querySelectorAll('.studio-theme-card').length,8);
+  f.click('[data-theme=dunes]');
+  const app=f.$('.orbit-app');
+  assert.equal(f.$('[data-theme=dunes] strong').textContent,'Rose Dunes');
+  assert.equal(app.dataset.lookTheme,'dunes');
+  assert.equal(app.dataset.lookLight,'true');
+  assert.equal(app.dataset.lookThemeAccent,'true');
+  assert.equal(app.style.getPropertyValue('--accent'),'#648ace');
+  const accent=f.$('[data-look=themeAccent]');
+  accent.checked=false;
+  accent.dispatchEvent(new f.w.Event('input',{bubbles:true}));
+  accent.dispatchEvent(new f.w.Event('change',{bubbles:true}));
+  assert.equal(app.dataset.lookThemeAccent,'false');
+  f.w.__orbitExtension.close();
+  f.w.__orbitExtension.open();
+  openStudio();
+  assert.equal(f.$('[data-theme=dunes]').getAttribute('aria-pressed'),'true');
+  assert.equal(f.$('[data-look=themeAccent]').checked,false);
+  f.click('[data-theme=original]');
+  assert.equal(f.$('.orbit-app').dataset.lookLight,'false');
+  assert.equal(f.$('.orbit-app').style.getPropertyValue('--look-bg'),'');
+ }finally{f.close();}
+});

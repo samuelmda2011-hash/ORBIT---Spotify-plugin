@@ -1,0 +1,259 @@
+/* Desktop themes and short interactions for the music browser. */
+.orbit-app[data-look-desktop=true] {
+  --theme-edge:color-mix(in srgb,var(--ink) 9%,transparent);
+}
+.orbit-app[data-look-desktop=true][data-look-theme-accent=true] :is(.rail,.header,.player-bar,.page:not([data-page=listen])) {
+  --accent:var(--look-theme-accent);
+  --accent-ink:var(--look-theme-accent-ink);
+  --ring:color-mix(in srgb,var(--accent) 35%,transparent);
+  --glow:color-mix(in srgb,var(--accent) 22%,transparent);
+  --tint:color-mix(in srgb,var(--accent) 15%,var(--surface));
+  --heat-1:color-mix(in srgb,var(--accent) 30%,var(--surface));
+  --heat-2:color-mix(in srgb,var(--accent) 50%,var(--surface));
+  --heat-3:color-mix(in srgb,var(--accent) 74%,var(--surface));
+  --heat-4:var(--accent);
+}
+
+.orbit-app [data-theme=original] {--theme-scene:initial}
+.orbit-app [data-theme=dunes],.orbit-app[data-look-theme=dunes] {--theme-scene:var(--theme-dunes)}
+.orbit-app [data-theme=golden-hour],.orbit-app[data-look-theme=golden-hour] {--theme-scene:var(--theme-golden-hour)}
+.orbit-app [data-theme=cloudline],.orbit-app[data-look-theme=cloudline] {--theme-scene:var(--theme-cloudline)}
+.orbit-app [data-theme=eclipse],.orbit-app[data-look-theme=eclipse] {
+  --theme-scene:radial-gradient(ellipse at 55% 72%,#070812 12%,#111225 19%,#9e573b 28%,#cf9e74 34%,#75889e 42%,#3e4869 56%,#151c32 81%);
+}
+.orbit-app [data-theme=onyx],.orbit-app[data-look-theme=onyx] {
+  --theme-scene:conic-gradient(from 230deg at 70% 75%,#0b0b0c,#383a3d 35deg,#111213 61deg,#212325 108deg,#080809 153deg,#303337 182deg,#0b0b0c 240deg);
+}
+.orbit-app [data-theme=candy-blue],.orbit-app[data-look-theme=candy-blue] {
+  --theme-scene:radial-gradient(ellipse at 75% 10%,#f2fbff 7%,#b2d5e5 39%,#699bbf 77%,#385c87);
+}
+.orbit-app [data-theme=pixel-grid],.orbit-app[data-look-theme=pixel-grid] {
+  --theme-scene:var(--theme-pixel-grid);
+  --pixel-grid:linear-gradient(90deg,#b6ff8315 1px,transparent 1px),
+    linear-gradient(#b6ff8315 1px,transparent 1px);
+}
+
+/* Home keeps the existing actions and reading order, with room for the current album. */
+.orbit-app[data-look-desktop=true] .tile-hello {
+  background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface) 72%);
+}
+.orbit-app[data-look-desktop=true] .tile-hello .page-title h1 {
+  font-size:calc(clamp(26px,3.5vw,45px) * var(--look-type-scale,1));
+  letter-spacing:-.045em;
+}
+.orbit-app[data-look-desktop=true] .tile-hello .hello-actions .chip {
+  padding:7px 10px;
+}
+.orbit-app[data-look-desktop=true] .tile-now {
+  min-height:184px;
+  position:relative;
+  background:
+    linear-gradient(92deg,var(--surface) 4%,color-mix(in srgb,var(--surface) 94%,transparent) 34%,transparent 99%),
+    var(--theme-scene,radial-gradient(ellipse at 84% 68%, color-mix(in srgb,var(--accent) 35%,var(--surface)),var(--surface) 73%))
+    right 48% / cover no-repeat,
+    var(--surface);
+}
+.orbit-app[data-look-desktop=true] .tile-now :is(.now-playing,.now-empty) {position:relative}
+.orbit-app[data-look-desktop=true] .tile-now .now-playing {
+  max-width:none;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-content:center;
+  align-items:center;
+  gap:8px 18px;
+  background:none;
+}
+.orbit-app[data-look-desktop=true] .tile-now .now-cover {
+  grid-area:1 / 2 / span 2;
+  width:clamp(86px,12vw,152px);
+  height:auto;
+  aspect-ratio:1;
+  background:var(--surface-2);
+  rotate:3deg;
+  box-shadow:0 12px 23px -10px #0009;
+}
+.orbit-app[data-look-desktop=true][data-lite=true] .tile-now .now-cover {box-shadow:none;rotate:none}
+.orbit-app[data-look-desktop=true] .tile-now .now-meta {grid-area:1 / 1;align-self:end}
+.orbit-app[data-look-desktop=true] .tile-now .now-title {
+  font-size:calc(clamp(21px,2.7vw,36px) * var(--look-type-scale,1));
+  letter-spacing:-.035em;
+}
+.orbit-app[data-look-desktop=true] .tile-now .now-open {
+  grid-area:2 / 1;
+  justify-self:start;
+  align-self:start;
+  width:38px;
+  height:38px;
+  margin:0;
+  border:1px solid var(--theme-edge);
+  background:var(--surface);
+}
+.orbit-app[data-look-desktop=true] .tile-now .now-open:hover {background:var(--accent);color:var(--accent-ink)}
+.orbit-app[data-look-desktop=true] .tile-now .now-empty {max-width:70%}
+.orbit-app[data-look-desktop=true] .tile-stats {align-content:stretch}
+.orbit-app[data-look-desktop=true] .tile-activity .heat-grid {
+  grid-auto-rows:minmax(19px,1fr);
+  min-height:116px;
+}
+@media(min-width:1180px) {
+  .orbit-app[data-look-desktop=true] .tile-hello {grid-column:span 4}
+  .orbit-app[data-look-desktop=true] .tile-now {grid-column:span 8}
+}
+@media(max-width:600px) {
+  .orbit-app[data-look-desktop=true] .tile-now {min-height:142px}
+  .orbit-app[data-look-desktop=true] .tile-now .now-playing {gap:8px 12px}
+}
+
+/* Each style also sets shape, texture or typography beyond its palette. */
+.orbit-app[data-look-theme=dunes][data-look-wallpaper=off] {
+  background:radial-gradient(ellipse at 95% 28%,#e9b9b1 0%,transparent 55%),
+    linear-gradient(155deg,#faeee2,var(--bg));
+}
+.orbit-app[data-look-theme=dunes][data-lite=false] {
+  --frost:linear-gradient(155deg,#fff8f18c,#f6d9d085);
+}
+.orbit-app[data-look-theme=dunes][data-lite=false] :is(.tile-hello,.rail,.player-bar) {
+  background:var(--frost),color-mix(in srgb,var(--surface) 68%,transparent);
+  backdrop-filter:none;
+}
+.orbit-app[data-look-theme=dunes][data-lite=false] .player-bar {
+  background:var(--frost),var(--look-player,var(--surface));
+}
+.orbit-app[data-look-theme=eclipse] .tile-now {
+  background:
+    linear-gradient(90deg,var(--surface) 4%,color-mix(in srgb,var(--surface) 70%,transparent) 48%,transparent 100%),
+    var(--theme-scene) right 46% / 74% auto no-repeat,var(--surface);
+}
+.orbit-app[data-look-theme=eclipse] .tile-now .now-cover {
+  border-radius:var(--look-cover-radius,50%);
+  rotate:none;
+}
+.orbit-app[data-look-theme=onyx] :is(.tile,.rail,.settings-card,.player-bar) {
+  border-color:var(--hair);
+  box-shadow:inset 0 1px 0 #ffffff0c;
+}
+.orbit-app[data-look-theme=candy-blue][data-look-wallpaper=off] {
+  background:radial-gradient(ellipse at 90% 0%,#a1c5df,transparent 58%),var(--bg);
+}
+.orbit-app[data-look-theme=candy-blue] .tile-hello {
+  background:linear-gradient(132deg,var(--surface),var(--surface-2));
+}
+.orbit-app[data-look-theme=golden-hour] :is(.page-title h1,.tile-now .now-title,.section-heading h2) {
+  font-family:var(--look-font,Georgia,"Times New Roman",serif);
+  font-weight:500;
+  letter-spacing:-.017em;
+}
+.orbit-app[data-look-theme=golden-hour] .tile-now {background-position:center,right 56%,center}
+.orbit-app[data-look-theme=cloudline] .tile-now {background-position:center,right 35%,center}
+.orbit-app[data-look-theme=pixel-grid][data-look-wallpaper=off] {
+  background-image:var(--pixel-grid);
+  background-size:24px 24px;
+}
+.orbit-app[data-look-theme=pixel-grid] :is(.page-title h1,.section-heading h2,.stat-label,.tile-stat strong) {
+  font-family:var(--look-font,ui-monospace,Consolas,monospace);
+}
+.orbit-app[data-look-theme=pixel-grid] :is(.tile,.studio-preset,.collection-card) {border-radius:var(--r-sm)}
+.orbit-app[data-look-theme=pixel-grid] .heat-cell {border-radius:1px}
+.orbit-app[data-look-theme=pixel-grid] .tile-now {
+  background:linear-gradient(90deg,var(--surface) 12%,transparent 100%),
+    var(--theme-scene) 74% 32% / 55% auto no-repeat,var(--pixel-grid),var(--surface);
+  background-size:auto,55% auto,20px 20px,20px 20px,auto;
+  image-rendering:pixelated;
+}
+.orbit-app[data-look-theme=pixel-grid] .now-cover {image-rendering:auto}
+.orbit-app[data-look-light=true] {color-scheme:light}
+.orbit-app[data-look-light=true] :is(.header,.native-titlebar,.settings-card.settings-list) {background:var(--surface)}
+.orbit-app[data-look-light=true][data-lite=false] :is(.header,.player-bar) {
+  box-shadow:0 12px 26px -16px color-mix(in srgb,var(--ink) 40%,transparent);
+}
+.orbit-app[data-look-light=true] :is(.search-form:focus-within,.settings-card.settings-list) {border-color:var(--hair)}
+.orbit-app[data-look-light=true] :is(.settings-nav button,.header .icon-button,.transport button,.end-session):hover {color:var(--ink)}
+.orbit-app[data-look-light=true] :is(.rail .rail-sub,.settings-row small,.settings-range output,.settings-feedback,.settings-nav button:not([aria-pressed=true])) {color:var(--ink-2)}
+.orbit-app[data-look-light=true] :is(.music-page,.orbit-settings) :is(.chip:not([aria-pressed=true]),.text-button,.note,.tiny) {color:var(--ink-2)}
+.orbit-app[data-look-light=true] .settings-row + .settings-row {border-color:var(--hair)}
+.orbit-app[data-look-light=true] :is(input,textarea)::placeholder {color:var(--ink-3)}
+.orbit-app[data-look-light=true] .rail button:hover {background:var(--surface-2)}
+.orbit-app[data-look-light=true] .rail button[aria-pressed=true] {background:var(--tint);color:var(--ink)}
+.orbit-app[data-look-light=true] .rail button[aria-pressed=true] [data-icon] {background:var(--accent);color:var(--accent-ink)}
+.orbit-app[data-look-light=true] .transport .play:hover {color:var(--look-transport-ink)}
+.orbit-app[data-look-light=true] .settings-nav button:hover {background:var(--surface-2)}
+.orbit-app[data-look-light=true] :is(.chat-feedback,.voice-feedback) {color:var(--bad)}
+.orbit-app[data-look-light=true] .music-row[data-current=true] .music-meta b {color:var(--ink)}
+.orbit-app[data-look-light=true] .heat-cell[data-level="0"] {background:var(--surface-3)}
+
+/* The samples render each theme independently of the one currently in use. */
+.orbit-app[data-look-desktop=true] .studio-themes > .studio-presets {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.orbit-app .studio-theme-card {
+  grid-template-rows:auto auto 1fr;
+  justify-items:start;
+  padding:8px;
+  text-align:left;
+  gap:5px;
+}
+.orbit-app .studio-theme-card strong {color:var(--ink);font-size:13px;padding:1px 4px 0}
+.orbit-app .studio-theme-card .theme-description {padding:0 4px 4px;line-height:1.35;font-size:11.5px}
+.orbit-app .studio-theme-card[aria-pressed=true] {
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.orbit-app .theme-preview {
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:2.1;
+  overflow:hidden;
+  border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--preview-ink) 17%,transparent);
+  background:linear-gradient(90deg,var(--preview-bg) 4%,color-mix(in srgb,var(--preview-bg) 44%,transparent) 42%,transparent 82%),
+    var(--theme-scene,linear-gradient(145deg,#343839,#181a1a)) center / cover,var(--preview-surface);
+}
+.orbit-app .theme-preview::before {
+  content:"";
+  position:absolute;
+  inset:16% auto 16% 7%;
+  width:19%;
+  border-radius:5px;
+  border:1px solid color-mix(in srgb,var(--preview-ink) 17%,transparent);
+  background:
+    linear-gradient(var(--preview-accent) 0 0) 36% 26% / 52% 2px no-repeat,
+    linear-gradient(var(--preview-ink) 0 0) 36% 49% / 45% 1px no-repeat,
+    linear-gradient(var(--preview-ink) 0 0) 36% 65% / 40% 1px no-repeat,
+    var(--preview-surface);
+}
+.orbit-app .theme-preview-album {
+  position:absolute;
+  left:35%;
+  top:33%;
+  width:22%;
+  aspect-ratio:1;
+  rotate:8deg;
+  border:1px solid color-mix(in srgb,var(--preview-ink) 25%,transparent);
+  border-radius:15%;
+  background:linear-gradient(145deg,var(--preview-accent),var(--preview-surface));
+}
+.orbit-app [data-theme=eclipse] .theme-preview-album {border-radius:50%}
+.orbit-app [data-theme=pixel-grid] .theme-preview {
+  background:var(--theme-scene) 95% 33% / 50% auto no-repeat,var(--pixel-grid),var(--preview-bg);
+  background-size:50% auto,8px 8px,8px 8px,auto;
+  image-rendering:pixelated;
+}
+.orbit-app .studio-classic {margin-top:14px}
+.orbit-app .studio-classic summary {cursor:pointer;color:var(--ink-2);width:fit-content}
+
+@media (prefers-reduced-motion:no-preference) {
+  .orbit-app[data-look-desktop=true][data-motion=on]:not([data-lite=true],[data-scrolling=true]) :is(
+    .theme-preview-album,.tile-now .now-cover,.collection-card .collection-art
+  ) {transition:transform 210ms cubic-bezier(.2,.75,.4,1)}
+  .orbit-app[data-look-desktop=true][data-motion=on]:not([data-lite=true],[data-scrolling=true]) :is(
+    .studio-theme-card:hover .theme-preview-album,.studio-theme-card:focus-visible .theme-preview-album,
+    .tile-now:focus-within .now-cover
+  ) {transform:translateY(-4px) scale(1.06) rotate(-4deg)}
+  .orbit-app[data-look-desktop=true][data-motion=on]:not([data-lite=true],[data-scrolling=true]) :is(
+    .collection-grid,.home-recent-section
+  ) .collection-card:is(:hover,:focus-visible) .collection-art {
+    transform:translateY(-3px) scale(1.025) rotate(-1.3deg);
+  }
+}

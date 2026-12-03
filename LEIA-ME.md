@@ -29,7 +29,8 @@ A revisão de interface do Claude foi integrada sobre a edição com Island e EQ
 ## Aparência no PC
 
 - **Símbolo** abre a galeria com 12 formas. Escolha sequência, sorteio ou forma fixa. Ajuste tamanho, paleta, brilho, altura, duração e estilo do quique. Uma imagem PNG, JPG, WebP ou SVG pode entrar na rotação.
-- **Interface** reúne as seis paletas, cores individuais, tipografia, barra lateral, player, espaçamento, cantos, capas e indicadores.
+- **Interface** reúne os novos temas com prévias e as paletas clássicas. Escolha entre Dunas Rosadas, Eclipse, Onyx, Candy Blue, Hora Dourada, Pixel Grid e Linha do Céu. As cores e a tipografia que você ajustou manualmente têm prioridade. Desmarque **Usar a cor de destaque do tema** para usar seu destaque preferido.
+- No **Início**, o cartão **Tocando agora** dá mais espaço à capa. As capas das coleções se levantam de leve ao focar ou passar o mouse, e a amostra do tema faz uma revelação curta quando selecionada. Esses movimentos acompanham o Modo leve e a preferência de movimento reduzido.
 - **Telas** traz papel de parede local, cores e tipografia das letras, escala e brilho do visualizador, avatar, abertura e revelação da sessão.
 - **Avançado** aceita CSS local do ORBIT. **Alt + Shift + Backspace** desliga o CSS caso uma regra esconda os controles. Exporte a aparência em JSON para importá-la em outro computador. **Restaurar aparência** volta aos valores visuais originais.
 - Com **Movimento reduzido** no sistema ou **Animação** desligada, o símbolo continua trocando de forma. O **Modo leve** reduz os efeitos de brilho.

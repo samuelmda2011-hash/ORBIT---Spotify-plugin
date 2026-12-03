@@ -211,3 +211,9 @@ npm test
 `src/music.js`: consultas e normalização de catálogo; `src/library.js`: navegação e histórico; `src/core.js`: contagem, preferências e trechos; `src/app.js` e `src/layout.html`: interface; `src/orbit.css`: estilos; `src/sound.js`: efeitos; `src/assets.js`: imagens; `src/connection.js`: serviço local; `src/snippet.js`: reprodução do trecho; `src/spotify.js` e `src/demo.js`: adaptadores. `companion/server.mjs`: integração OpenCode/Piper.
 
 Licença MIT. Projeto independente, sem afiliação ao Spotify, Spicetify, OpenCode ou Piper.
+
+### Materiais do ORBIT PC
+
+Em **Configurações → Aparência → Interface**, escolha **Cianotipia**, **Termograma**, **Encarte** ou **Maré de Vidro** para aplicar uma combinação pronta. Em **Material do painel**, a amostra mostra a textura do cartão da faixa atual e dos cabeçalhos de Busca, Biblioteca e Recentes. São 22 materiais locais, entre papel, retícula, curvas de nível, água e ASCII.
+
+**Do tema** acompanha o tema selecionado. Se escolher um material manualmente, ele continua ativo ao trocar a paleta. **Sem textura** deixa esses painéis lisos. A seleção também faz parte do JSON de aparência.

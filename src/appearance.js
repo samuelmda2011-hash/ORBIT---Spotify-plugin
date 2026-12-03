@@ -31,6 +31,27 @@ const OrbitAppearance=(()=>{
     {id:'lavender',name:'Lavanda',colors:{bg:'#161120',rail:'#1a1328',surface:'#231a33',raised:'#322347',control:'#422f58',ink:'#f5ebff',muted:'#d6c5e8',faint:'#b2a0c5',line:'#514265',player:'#221832',transport:'#ead2ff'}}
   ];
   const desktopPresets=[
+    {id:'cyanotype',name:'Cianotipia',description:'Desenho técnico em azul da Prússia',material:'blueprint',accent:'#f6c58b',colors:{
+      bg:'#0c1c30',rail:'#112238',surface:'#162d48',raised:'#213e57',control:'#2a4b63',
+      ink:'#f2f5eb',muted:'#c2d2d6',faint:'#a7bcc8',line:'#3c6176',player:'#132a43',
+      transport:'#f6c58b',transportInk:'#18273a',hover:'#335772'
+    }},
+    {id:'thermo',name:'Termograma',description:'Tinta violeta, coral e âmbar',material:'thermal',accent:'#ffa775',colors:{
+      bg:'#191321',rail:'#211829',surface:'#2a1c34',raised:'#372441',control:'#492d50',
+      ink:'#fbf1e8',muted:'#d9c3d6',faint:'#c2acc4',line:'#64425d',player:'#281b32',
+      transport:'#ffa775',transportInk:'#2d1923',hover:'#52324e'
+    }},
+    {id:'folio',name:'Encarte',description:'Papel creme e tinta de ameixa',material:'paper',light:true,accent:'#673757',colors:{
+      bg:'#eee4d2',rail:'#f4ead8',surface:'#fff5e3',raised:'#eaddc7',control:'#e2cfb6',
+      ink:'#352735',muted:'#594855',faint:'#6d5863',line:'#c3aa92',player:'#f7ecda',
+      transport:'#673757',transportInk:'#fff9ed',hover:'#e6d6c1',search:'#fff5e3',good:'#285742',
+      bad:'#933844'
+    }},
+    {id:'lagoon',name:'Maré de Vidro',description:'Verde profundo e água gravada',material:'water',accent:'#a4e1cf',colors:{
+      bg:'#101e22',rail:'#13272b',surface:'#193238',raised:'#22434a',control:'#2d555a',
+      ink:'#edf7f0',muted:'#c2d9d1',faint:'#a1beb7',line:'#3d696b',player:'#183035',
+      transport:'#a4e1cf',transportInk:'#122b2d',hover:'#345b5e'
+    }},
     {id:'dunes',name:'Dunas Rosadas',description:'Arenito, rosa e vidro fosco',light:true,accent:'#913c51',colors:{
       bg:'#f1e2d9',rail:'#f7eee8',surface:'#fff5ec',raised:'#f2ddd4',control:'#e9c8c1',
       ink:'#2d2024',muted:'#67464d',faint:'#785a5c',line:'#d7afa7',player:'#fbede4',
@@ -147,8 +168,35 @@ const OrbitAppearance=(()=>{
     'pipGlow','pipTrack','pipCover','pipRate','introEnabled','introCorner','introDuration','introGlow',
     'introTrail','symbol','symbolData','avatar','aiPrimary','aiSecondary','revealDuration'
   ];
+  // Positions correspond to the four-column material artwork.
+  const materials={
+    felt:'Feltro',
+    fluted:'Vidro canelado',
+    thermal:'Gradiente térmico',
+    water:'Ondas na água',
+    graphite:'Grafite salpicado',
+    landscape:'Serra monocromática',
+    blueprint:'Papel milimetrado',
+    halftone:'Retícula de impressão',
+    grain:'Degradê granulado',
+    grass:'Relva',
+    dither:'Trama de dois tons',
+    paper:'Papel de fibra',
+    contour:'Curvas de nível',
+    clouds:'Céu de nuvens',
+    mosaic:'Mosaico de pixels',
+    lens:'Lente de vidro',
+    stipple:'Pontilhismo',
+    dots:'Grade de pontos',
+    blur:'Paisagem desfocada',
+    iridescence:'Anéis iridescentes',
+    paint:'Pinceladas',
+    ascii:'Campo ASCII'
+  };
+  const materialKeys=Object.keys(materials);
+  const materialControl=select('material','Material do painel',{auto:'Do tema',plain:'Sem textura',...materials});
   const themeAccent=check('themeAccent','Usar a cor de destaque do tema');
-  const specKeys=new Set([...defs.map(def=>def.key),'themeAccent','cssOn']);
+  const specKeys=new Set([...defs.map(def=>def.key),'themeAccent','cssOn','material']);
   const isObject=value=>value&&typeof value==='object'&&!Array.isArray(value);
   const validColor=value=>typeof value==='string'&&/^#[\da-f]{6}$/i.test(value);
   const imageData=(value,max)=>typeof value==='string'&&value.length<=max&&/^data:image\/(png|webp|jpeg);base64,[\da-z+/=]+$/i.test(value)?value:'';
@@ -179,6 +227,7 @@ const OrbitAppearance=(()=>{
     const available=clean.logo?[...shapeKeys,'custom']:shapeKeys;
     clean.shapes=Array.isArray(raw.shapes)?raw.shapes.filter((key,index,all)=>available.includes(key)&&all.indexOf(key)===index):[...available];
     if(!clean.shapes.length)clean.shapes=[...available];
+    if(Object.hasOwn(materialControl.options,values.material))clean.values.material=values.material;
     if(typeof values.themeAccent==='boolean')clean.values.themeAccent=values.themeAccent;
     clean.values.cssOn=Boolean(clean.css&&values.cssOn===true);
     return clean;
@@ -187,7 +236,7 @@ const OrbitAppearance=(()=>{
   function mount(app,{signal,preferences,commitPreferences,motion,notify,desktop}){
     const root=app.getRootNode(),studio=app.querySelector('.appearance-studio');
     const presets=desktop?[classicPresets[0],...desktopPresets,...classicPresets.slice(1)]:classicPresets;
-    const controls=desktop?[...defs,themeAccent]:defs;
+    const controls=desktop?[...defs,themeAccent,materialControl]:defs;
     app.dataset.lookDesktop=String(desktop);
     const style=document.createElement('style');
     root.append(style);
@@ -256,12 +305,26 @@ const OrbitAppearance=(()=>{
       row.append(label,reset);find('.studio-colors').append(row);
     }
     const gallery=find('.studio-presets');
+    function placeMaterial(target,id){
+      const index=materialKeys.indexOf(id);
+      if(index<0){
+        target.style.removeProperty('--material-position');
+        return;
+      }
+      target.style.setProperty('--material-position',((index%4)*100/3)+'% '+(Math.floor(index/4)*20)+'%');
+    }
+    let materialPreview;
     let classics=gallery;
     if(desktop){
       const details=document.createElement('details'),summary=document.createElement('summary');
       summary.textContent=orbitText('Paletas clássicas');
       classics=document.createElement('div');classics.className='studio-presets';
       details.className='studio-classic';details.append(summary,classics);gallery.after(details);
+      const field=control(materialControl);
+      materialPreview=document.createElement('div');
+      materialPreview.className='studio-material-preview';
+      materialPreview.setAttribute('aria-hidden','true');
+      details.after(field,materialPreview);
       details.open=classicPresets.slice(1).some(preset=>preset.id===look.theme);
     }
     for(const preset of presets){
@@ -271,6 +334,10 @@ const OrbitAppearance=(()=>{
       if(featured){
         const sample=document.createElement('span');
         sample.className='theme-preview';
+        if(preset.material){
+          sample.classList.add('material-swatch');
+          placeMaterial(sample,preset.material);
+        }
         sample.setAttribute('aria-hidden','true');
         sample.style.setProperty('--preview-bg',colorValue(preset.colors,'bg',palette.bg[1]));
         sample.style.setProperty('--preview-surface',colorValue(preset.colors,'surface',palette.surface[1]));
@@ -328,6 +395,14 @@ const OrbitAppearance=(()=>{
       const theme=presets.find(item=>item.id===look.theme);
       const paints={...theme.colors,...look.colors};
       app.dataset.lookTheme=theme.id;
+      if(desktop){
+        const choice=v.material||'auto';
+        const material=choice==='auto'?theme.material:choice;
+        app.dataset.lookMaterial=materialKeys.includes(material)?material:choice==='plain'?'plain':'theme';
+        placeMaterial(app,material);
+        materialPreview.classList.toggle('material-swatch',materialKeys.includes(material));
+        materialPreview.dataset.plain=String(choice==='plain');
+      }
       app.dataset.lookLight=String(Boolean(theme.light));
       const accent=v.themeAccent!==false?theme.accent:undefined;
       app.dataset.lookThemeAccent=String(Boolean(accent));

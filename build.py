@@ -8,7 +8,7 @@ def source(name):
 
 style = source('orbit.css') + '\n' + source('lyrics.css') + '\n' + source('settings.css') + '\n' + source('skin.css') + '\n' + source('appearance.css') + '\n' + source('island-eq.css') + '\n' + source('smooth.css')
 theme_art = []
-for name in ('dunes', 'golden-hour', 'cloudline', 'pixel-grid'):
+for name in ('dunes', 'golden-hour', 'cloudline', 'pixel-grid', 'materials'):
     encoded = b64encode((root / 'theme-art' / f'{name}.webp').read_bytes()).decode('ascii')
     theme_art.append(f'--theme-{name}:url("data:image/webp;base64,{encoded}");')
 desktop_style = style + '\n.orbit-app[data-look-desktop=true]{' + ''.join(theme_art) + '}\n' + source('desktop-themes.css')

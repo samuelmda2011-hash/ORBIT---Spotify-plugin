@@ -1644,7 +1644,7 @@ test('Desktop themes remember the selection and let the user override it',()=>{
    f.click('[data-settings-tab=appearance]');
   };
   openStudio();
-  assert.equal(f.$('.studio-themes').querySelectorAll('.studio-theme-card').length,8);
+  assert.equal(f.$('.studio-themes').querySelectorAll('.studio-theme-card').length,12);
   f.click('[data-theme=dunes]');
   const app=f.$('.orbit-app');
   assert.equal(f.$('[data-theme=dunes] strong').textContent,'Rose Dunes');
@@ -1665,5 +1665,30 @@ test('Desktop themes remember the selection and let the user override it',()=>{
   f.click('[data-theme=original]');
   assert.equal(f.$('.orbit-app').dataset.lookLight,'false');
   assert.equal(f.$('.orbit-app').style.getPropertyValue('--look-bg'),'');
+ }finally{f.close();}
+});
+test('Desktop materials follow a preset, allow an override and survive reopening',()=>{
+ const f=fixture();
+ try{
+  f.click('.rail [data-tab=settings]');
+  f.click('[data-settings-tab=appearance]');
+  f.click('[data-theme=cyanotype]');
+  assert.equal(f.$('.orbit-app').dataset.lookMaterial,'blueprint');
+  const choose=value=>{
+   const field=f.$('[data-look=material]');
+   field.value=value;
+   field.dispatchEvent(new f.w.Event('input',{bubbles:true}));
+   field.dispatchEvent(new f.w.Event('change',{bubbles:true}));
+  };
+  assert.equal(f.$('[data-look=material]').options.length,24);
+  choose('ascii');
+  f.click('[data-theme=folio]');
+  assert.equal(f.$('.orbit-app').dataset.lookMaterial,'ascii');
+  f.w.__orbitExtension.close();f.w.__orbitExtension.open();
+  assert.equal(f.$('.orbit-app').dataset.lookMaterial,'ascii');
+  choose('plain');
+  assert.equal(f.$('.orbit-app').dataset.lookMaterial,'plain');
+  choose('auto');
+  assert.equal(f.$('.orbit-app').dataset.lookMaterial,'paper');
  }finally{f.close();}
 });

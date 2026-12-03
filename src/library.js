@@ -250,14 +250,42 @@ const OrbitLibrary=(()=>{
         {cmd:'retry',label:orbitText('Tentar novamente')});
       nativeSearch(target.firstChild);
     }
+    const SEARCHES='orbit:searches:v1';
+    const pastSearches=()=>{const saved=C.safeRead(SEARCHES,[]);return Array.isArray(saved)?saved.filter(x=>typeof x==='string'&&x).slice(0,8):[];};
+    function rememberSearch(value){if(value.length>1)C.safeWrite(SEARCHES,[value,...pastSearches().filter(x=>x.toLocaleLowerCase()!==value.toLocaleLowerCase())].slice(0,8));}
+    // Suggestions come only from what ORBIT already holds, so they never add to Spotify's limit.
+    function suggest(){
+      const box=$('.search-suggest'),typed=$('.music-search').value.trim(),low=typed.toLocaleLowerCase();
+      const past=pastSearches().filter(x=>x.toLocaleLowerCase().includes(low));
+      const found=typed?(service?.searchLocal?.(typed,'all')||[]).flatMap(group=>group.items.slice(0,3)).flatMap(item=>[item.artist,item.title]):(service?.recent?.()||[]).map(item=>item.title);
+      const seen=new Set([low]);
+      const values=[...past,...found].filter(x=>{const key=String(x||'').toLocaleLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;}).slice(0,8);
+      box.replaceChildren();
+      box.hidden=!values.length;
+      if(!values.length)return;
+      box.append(make('h2','',orbitText('Sugestões')));
+      const row=make('div','suggest-row');
+      values.forEach((value,i)=>{const chip=make('button','suggest-chip',value);chip.type='button';chip.dataset.library='suggest';chip.dataset.value=value;chip.style.setProperty('--i',i);row.append(chip);});
+      box.append(row);
+    }
+    function skeleton(target){
+      target.replaceChildren();
+      const box=make('div','search-skeleton');
+      box.setAttribute('role','status');
+      box.append(make('span','sr-only',orbitText('Carregando…')));
+      for(let i=0;i<5;i++){const row=make('div','skeleton-row');row.style.setProperty('--i',i);row.append(make('i'),make('span'));box.append(row);}
+      target.append(box);
+      target.setAttribute('aria-busy','true');
+    }
     async function search(id,append=false){
+      suggest();
       const target=$('.search-results'),moreButton=$('.search-more');
       if(!query){
         empty(target,orbitText('O que você quer ouvir?'),orbitText('Busque por músicas, artistas, álbuns ou playlists.'));
         moreButton.hidden=true;
         return;
       }
-      if(!append){searchGroups=[];next=null;loading(target);}
+      if(!append){searchGroups=[];next=null;skeleton(target);}
       moreButton.disabled=true;
       try{
         const data=await service.search(query,{type,offset:append?next:0});
@@ -286,7 +314,7 @@ const OrbitLibrary=(()=>{
     function show(name){clearTimeout(debounce);current=name;const id=++run;$('.nav-back').disabled=!history.length;app.dataset.musicPage=name;if(name==='home')home(id);else if(name==='library')library(id);else if(name==='search')search(id);else if(name==='recent')recents(id);else if(name==='collection'){header();details(id);}}
     function open(item){history.push({page:current,entity:collection});collection=item;if(['playlist','album'].includes(item.kind))service.remember?.(item);navigate('collection');}
     function back(){const prev=history.pop();if(prev){collection=prev.entity;navigate(prev.page);}$('.nav-back').disabled=!history.length;}
-    listen(app,'click',e=>{const b=e.target.closest('button[data-library]');if(!b||b.disabled)return;switch(b.dataset.library){case 'create-playlist':createForm.hidden=!createForm.hidden;if(!createForm.hidden)createForm.querySelector('input[type=text]').focus();break;case 'add-current':void addCurrent();break;case 'open':open(b._orbitEntity);break;case 'play':play(b._orbitEntity,b);break;case 'back':back();break;case 'retry':service?.invalidate?.();show(current);break;case 'more':{const id=++run;if(current==='search')search(id,true);else if(current==='collection')details(id,true);else library(id,true);break;}case 'kind':kind=b.dataset.kind;$$('[data-library=kind]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));show('library');break;case 'type':type=b.dataset.type;$$('[data-library=type]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));show('search');break;case 'clear-recent':service.clearRecent?.();recents(run);break;
+    listen(app,'click',e=>{const b=e.target.closest('button[data-library]');if(!b||b.disabled)return;switch(b.dataset.library){case 'create-playlist':createForm.hidden=!createForm.hidden;if(!createForm.hidden)createForm.querySelector('input[type=text]').focus();break;case 'add-current':void addCurrent();break;case 'open':open(b._orbitEntity);break;case 'play':play(b._orbitEntity,b);break;case 'back':back();break;case 'suggest':clearTimeout(debounce);query=$('.music-search').value=b.dataset.value;rememberSearch(query);navigate('search');break;case 'retry':service?.invalidate?.();show(current);break;case 'more':{const id=++run;if(current==='search')search(id,true);else if(current==='collection')details(id,true);else library(id,true);break;}case 'kind':kind=b.dataset.kind;$$('[data-library=kind]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));show('library');break;case 'type':type=b.dataset.type;$$('[data-library=type]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));show('search');break;case 'clear-recent':service.clearRecent?.();recents(run);break;
     case 'home-recent-more':homeState.visitLimit+=visitBatch;homeRecent();if(b.hidden)$('.home-recent .collection-card:last-child')?.focus();break;
     case 'home-library-more':homePlaylists(run,true);break;
     case 'feed-more':moreInShelf(b);break;
@@ -299,6 +327,7 @@ const OrbitLibrary=(()=>{
     listen(searchInput,'input',event=>{
       if(event.isComposing)return;
       query=inputQuery();clearTimeout(debounce);++run;
+      if(current==='search')suggest();
       $('.search-more').disabled=true;
       debounce=setTimeout(()=>{
         if(!disposed)navigate('search');
@@ -307,6 +336,7 @@ const OrbitLibrary=(()=>{
     listen($('.search-form'),'submit',event=>{
       event.preventDefault();clearTimeout(debounce);
       query=inputQuery();
+      rememberSearch(query);
       navigate('search');
     });
     listen($('.library-filter'),'input',renderLibrary);listen($('.library-sort'),'change',renderLibrary);

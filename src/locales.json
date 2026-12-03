@@ -1,4 +1,17 @@
 {
+  "Dunas Rosadas": ["Rose Dunes", "Dunas Rosadas"],
+  "Arenito, rosa e vidro fosco": ["Sandstone, rose and frosted glass", "Arenisca, rosa y vidrio esmerilado"],
+  "Preto, azul profundo e âmbar": ["Black, deep blue and amber", "Negro, azul profundo y ámbar"],
+  "Grafite mineral": ["Mineral graphite", "Grafito mineral"],
+  "Azul glacê e branco frio": ["Icy blue and cool white", "Azul hielo y blanco frío"],
+  "Hora Dourada": ["Golden Hour", "Hora Dorada"],
+  "Campo pintado e títulos serifados": ["Painted meadow and serif headings", "Pradera pintada y títulos con serifas"],
+  "Planeta em pixels e verde-lima": ["Pixel planet and lime green", "Planeta pixelado y verde lima"],
+  "Linha do Céu": ["Cloudline", "Línea del Cielo"],
+  "Nuvens pintadas sobre azul noturno": ["Painted clouds over midnight blue", "Nubes pintadas sobre azul nocturno"],
+  "Usar a cor de destaque do tema": ["Use the theme accent color", "Usar el color de acento del tema"],
+  "Paletas clássicas": ["Classic palettes", "Paletas clásicas"],
+  "O visual padrão do ORBIT": ["ORBIT’s default look", "La apariencia original de ORBIT"],
   "%. Aplicação só depois da sua escolha.": [
     "%. Applied only when you choose it.",
     "%. Se aplica cuando lo elijas."

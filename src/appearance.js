@@ -22,13 +22,50 @@ const OrbitAppearance=(()=>{
     copper:{bg:'#110f0d',rail:'#0c0a09',surface:'#1b1714',raised:'#241f1b',control:'#2f2823'},
     glass:{bg:'#0f1114',rail:'#191b1e',surface:'#1f2124',raised:'#25272a',control:'#2e3033'}
   };
-  const presets=[
+  const classicPresets=[
     {id:'original',name:'Original',colors:{}},
     {id:'obsidian',name:'Obsidiana',colors:{bg:'#07090b',rail:'#0b0d10',surface:'#11151a',raised:'#1a2028',control:'#232a34',faint:'#8f9da9',line:'#2e3846',player:'#10151c'}},
     {id:'blue',name:'Noite azul',colors:{bg:'#0c1423',rail:'#10192c',surface:'#16213a',raised:'#1e2d49',control:'#263c58',ink:'#edf4ff',muted:'#b4c8e8',faint:'#9aaece',line:'#344f72',player:'#101e33',transport:'#b5d6ff'}},
     {id:'ember',name:'Brasa',colors:{bg:'#190f11',rail:'#1d1014',surface:'#2a181c',raised:'#382023',control:'#502b30',ink:'#fff0e6',muted:'#e3bcb2',faint:'#c59d96',line:'#643c3d',player:'#2a161a',transport:'#ffb891'}},
     {id:'forest',name:'Bosque',colors:{bg:'#0c1712',rail:'#0e1b14',surface:'#14271e',raised:'#20372b',control:'#2b4437',ink:'#eaf6e9',muted:'#bed7c2',faint:'#96b39d',line:'#355542',player:'#13241b',transport:'#c6efb8'}},
     {id:'lavender',name:'Lavanda',colors:{bg:'#161120',rail:'#1a1328',surface:'#231a33',raised:'#322347',control:'#422f58',ink:'#f5ebff',muted:'#d6c5e8',faint:'#b2a0c5',line:'#514265',player:'#221832',transport:'#ead2ff'}}
+  ];
+  const desktopPresets=[
+    {id:'dunes',name:'Dunas Rosadas',description:'Arenito, rosa e vidro fosco',light:true,accent:'#913c51',colors:{
+      bg:'#f1e2d9',rail:'#f7eee8',surface:'#fff5ec',raised:'#f2ddd4',control:'#e9c8c1',
+      ink:'#2d2024',muted:'#67464d',faint:'#785a5c',line:'#d7afa7',player:'#fbede4',
+      search:'#fff5ee',transport:'#352329',transportInk:'#fff5ee',hover:'#ebd2cb',good:'#265b47',bad:'#9e2c42'
+    }},
+    {id:'eclipse',name:'Eclipse',description:'Preto, azul profundo e âmbar',accent:'#f0b780',colors:{
+      bg:'#0c0e16',rail:'#10111a',surface:'#161922',raised:'#1e2332',control:'#292f42',
+      ink:'#f6f2ec',muted:'#c1c3d2',faint:'#a1a5bd',line:'#363d53',player:'#151822',
+      transport:'#f0b780',transportInk:'#1d151b',hover:'#303548'
+    }},
+    {id:'onyx',name:'Onyx',description:'Grafite mineral',accent:'#e5e0d8',colors:{
+      bg:'#020202',rail:'#0a0a0a',surface:'#101010',raised:'#191919',control:'#252525',
+      ink:'#f4f1ec',muted:'#bcbab6',faint:'#a2a09d',line:'#353535',player:'#0d0d0d',
+      transport:'#e5e0d8',transportInk:'#111111',hover:'#292929'
+    }},
+    {id:'candy-blue',name:'Candy Blue',description:'Azul glacê e branco frio',light:true,accent:'#235871',colors:{
+      bg:'#dbeaf4',rail:'#e9f4fa',surface:'#eff8fc',raised:'#d4e7f1',control:'#b2d5e5',
+      ink:'#142e3c',muted:'#375768',faint:'#476375',line:'#97b9cf',player:'#e5f2f8',
+      search:'#f4faff',transport:'#b2d5e5',transportInk:'#102e3d',hover:'#c9e1ef',good:'#1d6456',bad:'#97334a'
+    }},
+    {id:'golden-hour',name:'Hora Dourada',description:'Campo pintado e títulos serifados',accent:'#ecc587',colors:{
+      bg:'#141918',rail:'#181e1b',surface:'#202721',raised:'#2b342b',control:'#39463a',
+      ink:'#faf0dc',muted:'#cdc8b2',faint:'#b1ae98',line:'#485443',player:'#1d2520',
+      transport:'#f2d193',transportInk:'#22261c',hover:'#3b483c'
+    }},
+    {id:'pixel-grid',name:'Pixel Grid',description:'Planeta em pixels e verde-lima',accent:'#b6ff83',colors:{
+      bg:'#111613',rail:'#161b17',surface:'#1b221d',raised:'#232d26',control:'#303c33',
+      ink:'#eef8ec',muted:'#b5c9b6',faint:'#9fb5a1',line:'#44594a',player:'#1b251e',
+      transport:'#b6ff83',transportInk:'#102011',hover:'#304236'
+    }},
+    {id:'cloudline',name:'Linha do Céu',description:'Nuvens pintadas sobre azul noturno',accent:'#a4d5fb',colors:{
+      bg:'#111823',rail:'#141f2a',surface:'#1a2836',raised:'#233547',control:'#30465c',
+      ink:'#f0f7fc',muted:'#bdccdd',faint:'#9db3c9',line:'#415872',player:'#182635',
+      transport:'#a4d5fb',transportInk:'#102634',hover:'#304962'
+    }}
   ];
   const range=(key,label,min,max,step,value,unit)=>({key,label,min,max,step,value,unit,type:'range'});
   const select=(key,label,options)=>({key,label,options,value:Object.keys(options)[0],type:'select'});
@@ -110,7 +147,8 @@ const OrbitAppearance=(()=>{
     'pipGlow','pipTrack','pipCover','pipRate','introEnabled','introCorner','introDuration','introGlow',
     'introTrail','symbol','symbolData','avatar','aiPrimary','aiSecondary','revealDuration'
   ];
-  const specKeys=new Set([...defs.map(def=>def.key),'cssOn']);
+  const themeAccent=check('themeAccent','Usar a cor de destaque do tema');
+  const specKeys=new Set([...defs.map(def=>def.key),'themeAccent','cssOn']);
   const isObject=value=>value&&typeof value==='object'&&!Array.isArray(value);
   const validColor=value=>typeof value==='string'&&/^#[\da-f]{6}$/i.test(value);
   const imageData=(value,max)=>typeof value==='string'&&value.length<=max&&/^data:image\/(png|webp|jpeg);base64,[\da-z+/=]+$/i.test(value)?value:'';
@@ -125,7 +163,7 @@ const OrbitAppearance=(()=>{
     if(/[\\]/.test(check)||/@\s*(?:import|font-face|namespace|document)\b|:host\b|::slotted\b|\b(?:url|src|image|(?:-webkit-)?image-set)\s*\(/i.test(check))return null;
     return source.trim();
   }
-  function normalize(data){
+  function normalize(data,presets){
     const raw=isObject(data)?data:{},values=isObject(raw.values)?raw.values:{},colors=isObject(raw.colors)?raw.colors:{};
     const clean={values:{},colors:{},shapes:[],logo:imageData(raw.logo,200000),wallpaper:imageData(raw.wallpaper,550000),
       css:safeCSS(raw.css)||'',theme:presets.some(p=>p.id===raw.theme)?raw.theme:'original'};
@@ -141,19 +179,24 @@ const OrbitAppearance=(()=>{
     const available=clean.logo?[...shapeKeys,'custom']:shapeKeys;
     clean.shapes=Array.isArray(raw.shapes)?raw.shapes.filter((key,index,all)=>available.includes(key)&&all.indexOf(key)===index):[...available];
     if(!clean.shapes.length)clean.shapes=[...available];
+    if(typeof values.themeAccent==='boolean')clean.values.themeAccent=values.themeAccent;
     clean.values.cssOn=Boolean(clean.css&&values.cssOn===true);
     return clean;
   }
 
-  function mount(app,{signal,preferences,commitPreferences,motion,notify}){
+  function mount(app,{signal,preferences,commitPreferences,motion,notify,desktop}){
     const root=app.getRootNode(),studio=app.querySelector('.appearance-studio');
+    const presets=desktop?[classicPresets[0],...desktopPresets,...classicPresets.slice(1)]:classicPresets;
+    const controls=desktop?[...defs,themeAccent]:defs;
+    app.dataset.lookDesktop=String(desktop);
     const style=document.createElement('style');
     root.append(style);
-    let look=normalize(OrbitCore.safeRead(KEY,null)),imageRun=0,wallpaperRun=0,themeRun=0,saveTimer;
+    let look=normalize(OrbitCore.safeRead(KEY,null),presets),imageRun=0,wallpaperRun=0,themeRun=0,saveTimer;
     const find=selector=>studio.querySelector(selector);
     const nodes=selector=>[...studio.querySelectorAll(selector)];
     const logoButtons=[...app.querySelectorAll('[data-brand-button]')];
     const animation=new Map();
+    let themeReveal;
     const cssEditor=find('.studio-css');
     function setProp(key,value){
       const current=app.style.getPropertyValue(key);
@@ -197,6 +240,7 @@ const OrbitAppearance=(()=>{
     }
 
     for(const [group,list] of Object.entries(groups))find('[data-studio-fields='+group+']').append(...list.map(control));
+    if(desktop)find('[data-studio-fields=colors]').after(control(themeAccent));
     for(const [key,[name]] of Object.entries(palette)){
       const row=document.createElement('div'),label=document.createElement('label');
       row.className='studio-color';
@@ -211,15 +255,43 @@ const OrbitAppearance=(()=>{
       reset.setAttribute('aria-label',reset.title);
       row.append(label,reset);find('.studio-colors').append(row);
     }
+    const gallery=find('.studio-presets');
+    let classics=gallery;
+    if(desktop){
+      const details=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent=orbitText('Paletas clássicas');
+      classics=document.createElement('div');classics.className='studio-presets';
+      details.className='studio-classic';details.append(summary,classics);gallery.after(details);
+      details.open=classicPresets.slice(1).some(preset=>preset.id===look.theme);
+    }
     for(const preset of presets){
       const button=document.createElement('button'),swatches=document.createElement('span');
       button.type='button';button.className='studio-preset';button.dataset.theme=preset.id;
+      const featured=desktop&&(preset.id==='original'||preset.description);
+      if(featured){
+        const sample=document.createElement('span');
+        sample.className='theme-preview';
+        sample.setAttribute('aria-hidden','true');
+        sample.style.setProperty('--preview-bg',colorValue(preset.colors,'bg',palette.bg[1]));
+        sample.style.setProperty('--preview-surface',colorValue(preset.colors,'surface',palette.surface[1]));
+        sample.style.setProperty('--preview-ink',colorValue(preset.colors,'ink',palette.ink[1]));
+        sample.style.setProperty('--preview-accent',preset.accent||'#d9f99b');
+        const chip=document.createElement('span');chip.className='theme-preview-album';
+        sample.append(chip);
+        const name=document.createElement('strong');name.textContent=orbitText(preset.name);
+        const description=document.createElement('span');description.className='theme-description';
+        description.textContent=orbitText(preset.description||'O visual padrão do ORBIT');
+        button.classList.add('studio-theme-card');
+        button.append(sample,name,description);gallery.append(button);
+        continue;
+      }
       swatches.className='studio-preset-palette';
+      swatches.setAttribute('aria-hidden','true');
       for(const key of ['bg','surface','control','transport']){
         const chip=document.createElement('i');
         chip.style.background=colorValue(preset.colors,key,palette[key][1]);swatches.append(chip);
       }
-      button.append(swatches,orbitText(preset.name));find('.studio-presets').append(button);
+      button.append(swatches,orbitText(preset.name));classics.append(button);
     }
     for(const key of [...shapeKeys,'custom']){
       const button=document.createElement('button');
@@ -255,6 +327,12 @@ const OrbitAppearance=(()=>{
       const v=look.values,surface=preferences().surface;
       const theme=presets.find(item=>item.id===look.theme);
       const paints={...theme.colors,...look.colors};
+      app.dataset.lookTheme=theme.id;
+      app.dataset.lookLight=String(Boolean(theme.light));
+      const accent=v.themeAccent!==false?theme.accent:undefined;
+      app.dataset.lookThemeAccent=String(Boolean(accent));
+      setProp('--look-theme-accent',accent);
+      setProp('--look-theme-accent-ink',accent?(theme.light?'#ffffff':'#101610'):undefined);
       for(const key of Object.keys(palette))setProp('--look-'+colorVar(key),paints[key]);
       for(const [key,[name,unit]] of Object.entries(layoutVars)){
         const value=v[key];
@@ -284,12 +362,13 @@ const OrbitAppearance=(()=>{
       }
       for(const button of nodes('[data-revert-paint]'))button.disabled=!Object.hasOwn(look.colors,button.dataset.revertPaint);
       const number=new Intl.NumberFormat(OrbitLocale.locale);
-      for(const def of defs){
+      for(const def of controls){
         const input=find('[data-look='+def.key+']'),value=v[def.key]??def.value;
         if(def.type==='checkbox')input.checked=value;
         else if(root.activeElement!==input)input.value=value;
         if(def.type==='range')find('[data-look-value='+def.key+']').value=number.format(value)+def.unit;
       }
+      if(desktop)find('[data-look=themeAccent]').disabled=!theme.accent;
       find('[data-look=cssOn]').checked=v.cssOn===true;
       find('[data-look=cssOn]').disabled=!look.css;
       for(const button of nodes('[data-theme]'))button.setAttribute('aria-pressed',String(button.dataset.theme===look.theme));
@@ -298,6 +377,7 @@ const OrbitAppearance=(()=>{
       find('[data-studio-action=remove-wallpaper]').hidden=!look.wallpaper;
       styleSymbol();
       if(!motion())stopBounce();
+      if(!motion()||preferences().lite)themeReveal?.cancel();
     }
 
     function stopBounce(){
@@ -357,7 +437,7 @@ const OrbitAppearance=(()=>{
           if(data?.format!=='orbit-appearance'||data.version!==1||!isObject(data.studio))throw new Error(orbitText('Escolha um JSON de aparência do ORBIT.'));
           if(signal.aborted||run!==themeRun)return;
           ++imageRun;++wallpaperRun;
-          look=normalize(data.studio);
+          look=normalize(data.studio,presets);
           const visual=isObject(data.visual)?data.visual:{};
           commitPreferences(Object.fromEntries(sharedVisual.filter(key=>Object.hasOwn(visual,key)).map(key=>[key,visual[key]])));
           cssEditor.value=look.css;
@@ -392,6 +472,7 @@ const OrbitAppearance=(()=>{
         for(const panel of nodes('[data-studio-panel]'))panel.hidden=panel.dataset.studioPanel!==studioTab;
         return;
       }
+      const themeChanged=theme&&look.theme!==theme;
       if(theme)look.theme=theme;
       else if(revertPaint)delete look.colors[revertPaint];
       else if(shapePick){
@@ -413,12 +494,20 @@ const OrbitAppearance=(()=>{
       }else if(studioAction==='reset'){
         if(!window.confirm(orbitText('Restaurar as configurações visuais do ORBIT?')))return;
         ++imageRun;++wallpaperRun;++themeRun;
-        look=normalize(null);cssEditor.value='';
+        look=normalize(null,presets);cssEditor.value='';
         const defaults=OrbitCore.normalizeSettings(null,matchMedia('(prefers-reduced-motion: reduce)').matches);
         commitPreferences(Object.fromEntries(sharedVisual.map(key=>[key,defaults[key]])));
         report('Aparência original restaurada.');
       }else return;
       refresh();save();
+      if(themeChanged&&motion()&&!preferences().lite){
+        const preview=button.querySelector('.theme-preview');
+        themeReveal?.cancel();
+        themeReveal=preview?.animate?.(
+          [{clipPath:'inset(0 11% 0 0 round 8px)',opacity:.65},{clipPath:'inset(0 0% 0 0 round 8px)',opacity:1}],
+          {duration:230,easing:'cubic-bezier(.2,.75,.4,1)'}
+        );
+      }
     });
     on(studio,'input',event=>{
       const input=event.target,key=input.dataset.look,paint=input.dataset.paint;
@@ -445,6 +534,7 @@ const OrbitAppearance=(()=>{
     on(window,'pagehide',()=>{if(saveTimer!==undefined)save();});
     signal.addEventListener('abort',()=>{
       stopBounce();
+      themeReveal?.cancel();
       if(saveTimer!==undefined)save();
     },{once:true});
     cssEditor.value=look.css;

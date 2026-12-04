@@ -98,7 +98,6 @@ const OrbitAppearance=(()=>{
       range('textSize','Escala do texto',85,125,1,100,'%'),
       range('railSize','Largura da barra lateral',175,300,1,232,' px'),
       select('railMode','Navegação lateral',{normal:'Ícones e texto',icons:'Só ícones'}),
-      select('windowStyle','Botões da janela',{plain:'Discretos',round:'Redondos',dots:'Coloridos'}),
       select('dock','Posição do player',{floating:'Flutuante',wide:'Largura inteira',flush:'Encostado na base'}),
       range('dockSize','Altura do player',70,110,1,80,' px'),
       range('cardGap','Distância entre blocos',6,28,1,14,' px'),
@@ -111,6 +110,17 @@ const OrbitAppearance=(()=>{
       check('wordmark','Mostrar texto ORBIT'),
       check('version','Mostrar versão'),
       check('sessionClock','Mostrar relógio da sessão')
+    ],
+    window:[
+      select('windowStyle','Botões da janela',{lines:'Linhas',plain:'Discretos',round:'Redondos',dots:'Coloridos'}),
+      select('captionSide','Posição dos botões',{right:'Direita',left:'Esquerda'}),
+      range('captionWidth','Largura dos botões',30,64,2,50,' px'),
+      range('captionWeight','Espessura das linhas',2,6,1,3,' px'),
+      color('captionMin','Cor de minimizar','#59dd84'),
+      color('captionSize','Cor de maximizar e restaurar','#f3cd56'),
+      color('captionClose','Cor de fechar','#ff6469'),
+      select('captionFill','Superfície da barra',{dark:'Preta',theme:'Do tema',custom:'Cor própria'}),
+      color('captionBg','Cor de fundo da barra','#0a0b0d')
     ],
     symbol:[
       select('logoMode','Troca de forma',{cycle:'Em sequência',shuffle:'Aleatória',fixed:'Forma fixa'}),
@@ -236,7 +246,14 @@ const OrbitAppearance=(()=>{
   function mount(app,{signal,preferences,commitPreferences,motion,notify,desktop}){
     const root=app.getRootNode(),studio=app.querySelector('.appearance-studio');
     const presets=desktop?[classicPresets[0],...desktopPresets,...classicPresets.slice(1)]:classicPresets;
-    const controls=desktop?[...defs,themeAccent,materialControl]:defs;
+    const mobileWindowStyle=select('windowStyle','Botões da janela',{plain:'Discretos',round:'Redondos',dots:'Coloridos'});
+    const controls=desktop?[...defs,themeAccent,materialControl]:[...defs.filter(def=>!groups.window.includes(def)),mobileWindowStyle];
+    if(desktop){
+      const bar=app.querySelector('.native-titlebar');
+      bar.removeAttribute('aria-hidden');
+      bar.append(app.querySelector('.orbit-window-buttons'));
+      studio.querySelector('[data-studio-tab=window]').hidden=false;
+    }
     app.dataset.lookDesktop=String(desktop);
     const style=document.createElement('style');
     root.append(style);
@@ -288,8 +305,11 @@ const OrbitAppearance=(()=>{
       return row;
     }
 
-    for(const [group,list] of Object.entries(groups))find('[data-studio-fields='+group+']').append(...list.map(control));
+    for(const [group,list] of Object.entries(groups)){
+      if(group!=='window'||desktop)find('[data-studio-fields='+group+']').append(...list.map(control));
+    }
     if(desktop)find('[data-studio-fields=colors]').after(control(themeAccent));
+    else find('[data-studio-fields=layout]').append(control(mobileWindowStyle));
     for(const [key,[name]] of Object.entries(palette)){
       const row=document.createElement('div'),label=document.createElement('label');
       row.className='studio-color';
@@ -396,6 +416,12 @@ const OrbitAppearance=(()=>{
       const paints={...theme.colors,...look.colors};
       app.dataset.lookTheme=theme.id;
       if(desktop){
+        app.dataset.captionSide=v.captionSide||'right';
+        app.dataset.captionFill=v.captionFill||'dark';
+        setProp('--caption-width',(v.captionWidth??50)+'px');
+        setProp('--caption-weight',(v.captionWeight??3)+'px');
+        find('[data-look=captionBg]').disabled=v.captionFill!=='custom';
+        find('[data-look=captionWeight]').disabled=(v.windowStyle||'lines')!=='lines';
         const choice=v.material||'auto';
         const material=choice==='auto'?theme.material:choice;
         app.dataset.lookMaterial=materialKeys.includes(material)?material:choice==='plain'?'plain':'theme';
@@ -423,7 +449,7 @@ const OrbitAppearance=(()=>{
       app.dataset.lookStageSize=String(v.stageSize!==undefined);
       app.dataset.lookRevealArt=String(v.revealArt!==undefined);
       app.dataset.lookRevealLight=String(v.revealLight!==undefined);
-      app.dataset.lookRail=v.railMode||'normal';app.dataset.windowStyle=v.windowStyle||'plain';app.dataset.lookDock=v.dock||'floating';
+      app.dataset.lookRail=v.railMode||'normal';app.dataset.windowStyle=v.windowStyle||(desktop?'lines':'plain');app.dataset.lookDock=v.dock||'floating';
       app.dataset.lookCard=v.cardShape||'square';app.dataset.lookTint=v.logoTint||'original';
       app.dataset.lookWallpaper=look.wallpaper?v.wallpaperFit||'cover':'off';
       for(const [key,name] of [['wordmark','Wordmark'],['railLabels','RailLabels'],['version','Version'],['sessionClock','Clock'],['lyricsAlbum','LyricsAlbum']]){

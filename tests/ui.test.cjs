@@ -1722,3 +1722,30 @@ test('Motion blur scales with intensity, respects motion settings and stays off 
  const reduced=fixture({settings:{motion:true,motionBlur:1},reduced:true});
  try{assert.equal(reduced.$('[data-setting=motionBlur]').disabled,true);}finally{reduced.close();}
 });
+test('Windows caption preferences persist and the island restores the previous ORBIT size',()=>{
+ const f=fixture({windows:true});
+ try{
+  const bar=f.$('.native-titlebar'),controls=bar.querySelectorAll('button');
+  assert.equal(controls.length,3);
+  assert.equal(f.$('.header .orbit-window-buttons'),null);
+  assert.equal(f.$('.orbit-app').dataset.windowStyle,'lines');
+  f.click('.rail [data-tab=settings]');f.click('[data-settings-tab=appearance]');f.click('[data-studio-tab=window]');
+  for(const [key,value] of Object.entries({windowStyle:'dots',captionSide:'left',captionClose:'#aabbcc'})){
+   const el=f.$('[data-look='+key+']');el.value=value;
+   for(const event of ['input','change'])el.dispatchEvent(new f.w.Event(event,{bubbles:true}));
+  }
+  controls[1].click();controls[0].click();
+  assert.equal(f.$('.orbit-app').dataset.window,'minimized');
+  f.click('.island-return');
+  assert.equal(f.$('.orbit-app').dataset.window,'restored');
+  assert.equal(controls[1].title,'Maximizar ORBIT');
+  controls[1].click();
+  assert.equal(f.$('.orbit-app').dataset.window,'');
+  controls[2].click();
+  assert.equal(f.shadow(),undefined);
+  f.w.__orbitExtension.open();
+  assert.equal(f.$('.orbit-app').dataset.captionSide,'left');
+  assert.equal(f.$('.orbit-app').dataset.windowStyle,'dots');
+  assert.equal(f.$('.orbit-app').style.getPropertyValue('--look-caption-close'),'#aabbcc');
+ }finally{f.close();}
+});

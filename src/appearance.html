@@ -2,6 +2,7 @@
   <h2 id="orbit-appearance-title">Aparência</h2>
   <div class="studio-tabs" role="group" aria-label="Categorias de aparência">
     <button class="chip" type="button" data-studio-tab="interface" aria-pressed="true">Interface</button>
+    <button class="chip" type="button" data-studio-tab="window" aria-pressed="false" hidden>Janela</button>
     <button class="chip" type="button" data-studio-tab="symbol" aria-pressed="false">Símbolo</button>
     <button class="chip" type="button" data-studio-tab="screens" aria-pressed="false">Telas</button>
     <button class="chip" type="button" data-studio-tab="advanced" aria-pressed="false">Avançado</button>
@@ -28,6 +29,14 @@
         <label class="studio-field">Animação<input class="settings-switch" type="checkbox" data-setting="motion"></label>
         <label class="studio-field">Modo leve<input class="settings-switch" type="checkbox" data-setting="lite"></label>
       </div>
+    </div>
+  </section>
+  <section data-studio-panel="window" aria-label="Janela" hidden>
+    <div class="settings-card studio-card">
+      <h3>Barra da janela</h3>
+      <p class="subtitle">Minimizar recolhe o ORBIT na ilha. Fechar volta ao Spotify.</p>
+      <div class="caption-sample" aria-hidden="true"><span class="caption-set"><i>−</i><i>□</i><i>×</i></span></div>
+      <div data-studio-fields="window"></div>
     </div>
   </section>
   <section data-studio-panel="symbol" aria-label="Símbolo" hidden>

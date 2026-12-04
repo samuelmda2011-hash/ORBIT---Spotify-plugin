@@ -13,9 +13,40 @@ const OrbitComfort=(()=>{
   const REACH=3;          // furthest the goal may run ahead, in viewport heights
   const IDLE=140;         // ms without scroll events before the page counts as still
 
-  function mount(app,{signal,enabled}){
+  function blurRadius(settings){
+    return settings.motionBlur*(settings.lite?2:5);
+  }
+
+  function trailFilter(x,y){
+    const distance=Math.hypot(x,y);
+    if(!distance)return 'none';
+    // Two translucent exposures behind the leading edge give the blur its direction.
+    const shade='color-mix(in srgb,currentColor 24%,transparent)';
+    return 'drop-shadow('+x+'px '+y+'px '+distance*.22+'px '+shade+') '+
+      'drop-shadow('+x*.5+'px '+y*.5+'px '+distance*.15+'px '+shade+')';
+  }
+
+  function mount(app,{signal,enabled,blur}){
     let element=null,frame=null,position=0,goal=0,velocity=0,last=0,written=0,transition=null;
-    let scrolling=false,idle=0;
+    let scrolling=false,idle=0,trail=null;
+
+    function stopTrail(){
+      trail?.cancel();
+      trail=null;
+    }
+    function slide(target,preview=false){
+      stopTrail();
+      if(!target?.animate||!enabled()||document.hidden)return;
+      const amount=blur();
+      if(!preview&&!amount)return;
+      const offset=preview?32:9;
+      const frames=[
+        {transform:'translateX(-'+offset+'px)',filter:trailFilter(-amount,0)},
+        {transform:'translateX(-1px)',filter:trailFilter(-amount*.3,0),offset:.7},
+        {transform:'none',filter:'none'}
+      ];
+      trail=target.animate(frames,{duration:preview?320:185,easing:'cubic-bezier(.16,.72,.32,1)'});
+    }
 
     const snap=value=>{const ratio=window.devicePixelRatio||1;return Math.round(value*ratio)/ratio;};
 
@@ -96,16 +127,18 @@ const OrbitComfort=(()=>{
 
     function stop(){
       stopScroll();
+      stopTrail();
       transition?.cancel();
       transition=null;
     }
 
     signal.addEventListener('abort',()=>{stop();clearTimeout(idle);},{once:true});
     return {
-      stop,
+      stop,stopTrail,preview:target=>slide(target,true),
       enter(page,animate){
         stop();
         if(animate&&enabled()&&typeof page.animate==='function'){
+          slide(page.querySelector('.page-title h1,.settings-header h1'));
           transition=page.animate([{opacity:.89},{opacity:1}],{
             duration:145,easing:'cubic-bezier(.2,.65,.35,1)'
           });
@@ -114,5 +147,5 @@ const OrbitComfort=(()=>{
     };
   }
 
-  return {mount};
+  return {mount,blurRadius,trailFilter};
 })();

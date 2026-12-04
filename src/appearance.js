@@ -163,7 +163,7 @@ const OrbitAppearance=(()=>{
     logoSize:['mark-size','px'],logoGlow:['mark-glow','pct'],wallpaperStrength:['wallpaper-strength','pct']
   };
   const sharedVisual=[
-    'accent','surface','density','radius','boldFocus','motion','lite','mode','speed','visualAuto',
+    'accent','surface','density','radius','boldFocus','motion','motionBlur','lite','mode','speed','visualAuto',
     'visualFocus','visualRate','visualQuality','visualGain','visualSmooth','neuroEffects','pipSize',
     'pipGlow','pipTrack','pipCover','pipRate','introEnabled','introCorner','introDuration','introGlow',
     'introTrail','symbol','symbolData','avatar','aiPrimary','aiSecondary','revealDuration'
@@ -476,6 +476,12 @@ const OrbitAppearance=(()=>{
         {transform:'translateY(-'+land+'px) scale(1,1.025)',offset:.86,easing:'ease-in'},
         {transform:'none',offset:1}
       ];
+      const strength=desktop?OrbitComfort.blurRadius(preferences()):0;
+      if(strength){
+        // The trail switches sides as the mark reverses direction, then settles sharp.
+        const trail=[0,-.35,0,-.85,.35,0];
+        for(let i=0;i<frames.length;i++)frames[i].filter=OrbitComfort.trailFilter(0,strength*trail[i]);
+      }
       const run=mark.animate(frames,{duration:look.values.bounceTime??450});
       animation.set(button,run);
       run.onfinish=()=>{if(animation.get(button)===run)animation.delete(button);};

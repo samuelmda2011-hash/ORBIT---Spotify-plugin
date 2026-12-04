@@ -1680,7 +1680,7 @@ test('Desktop materials follow a preset, allow an override and survive reopening
    field.dispatchEvent(new f.w.Event('input',{bubbles:true}));
    field.dispatchEvent(new f.w.Event('change',{bubbles:true}));
   };
-  assert.equal(f.$('[data-look=material]').options.length,24);
+  assert.equal(f.$('[data-look=material]').options.length,30);
   choose('ascii');
   f.click('[data-theme=folio]');
   assert.equal(f.$('.orbit-app').dataset.lookMaterial,'ascii');

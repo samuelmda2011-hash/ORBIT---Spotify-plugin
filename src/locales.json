@@ -1,6 +1,12 @@
 {
   "Melhor resultado": ["Top result", "Mejor resultado"],
   "Sugestões": ["Suggestions", "Sugerencias"],
+  "Madeira": ["Wood", "Madera"],
+  "Mármore": ["Marble", "Mármol"],
+  "Metal escovado": ["Brushed metal", "Metal cepillado"],
+  "Fibra de carbono": ["Carbon fiber", "Fibra de carbono"],
+  "Linho": ["Linen", "Lino"],
+  "Concreto": ["Concrete", "Hormigón"],
   "Material do painel": ["Panel material", "Material del panel"],
   "Do tema": ["From theme", "Del tema"],
   "Sem textura": ["No texture", "Sin textura"],

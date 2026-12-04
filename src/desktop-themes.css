@@ -267,7 +267,7 @@
 }
 .orbit-app .studio-material-preview[data-plain=true] {background:var(--surface)}
 .orbit-app[data-look-desktop=true] .material-swatch {
-  background:var(--theme-materials) var(--material-position) / 400% 600% no-repeat;
+  background:var(--theme-materials) var(--material-position) / 400% 700% no-repeat;
 }
 .orbit-app[data-look-desktop=true][data-look-material=plain] .tile-now,
 .orbit-app[data-look-desktop=true]:not([data-look-material=theme]) .tile-now {background:var(--surface)}
@@ -282,7 +282,7 @@
   z-index:-1;
   pointer-events:none;
   border-radius:inherit;
-  background:var(--theme-materials) var(--material-position) / 400% 600% no-repeat;
+  background:var(--theme-materials) var(--material-position) / 400% 700% no-repeat;
   mask-image:linear-gradient(90deg,transparent 5%,#0001 27%,#0009 65%,#000 100%);
 }
 .orbit-app[data-look-desktop=true]:not([data-look-material=theme],[data-look-material=plain]) .music-page > .page-title {

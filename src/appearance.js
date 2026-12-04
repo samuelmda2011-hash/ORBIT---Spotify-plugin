@@ -191,7 +191,13 @@ const OrbitAppearance=(()=>{
     blur:'Paisagem desfocada',
     iridescence:'Anéis iridescentes',
     paint:'Pinceladas',
-    ascii:'Campo ASCII'
+    ascii:'Campo ASCII',
+    wood:'Madeira',
+    marble:'Mármore',
+    metal:'Metal escovado',
+    carbon:'Fibra de carbono',
+    linen:'Linho',
+    concrete:'Concreto'
   };
   const materialKeys=Object.keys(materials);
   const materialControl=select('material','Material do painel',{auto:'Do tema',plain:'Sem textura',...materials});
@@ -311,7 +317,7 @@ const OrbitAppearance=(()=>{
         target.style.removeProperty('--material-position');
         return;
       }
-      target.style.setProperty('--material-position',((index%4)*100/3)+'% '+(Math.floor(index/4)*20)+'%');
+      target.style.setProperty('--material-position',((index%4)*100/3)+'% '+(Math.floor(index/4)*100/6)+'%');
     }
     let materialPreview;
     let classics=gallery;

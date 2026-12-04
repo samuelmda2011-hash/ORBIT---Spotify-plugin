@@ -217,3 +217,7 @@ Licença MIT. Projeto independente, sem afiliação ao Spotify, Spicetify, OpenC
 Em **Configurações → Aparência → Interface**, escolha **Cianotipia**, **Termograma**, **Encarte** ou **Maré de Vidro** para aplicar uma combinação pronta. Em **Material do painel**, a amostra mostra a textura do cartão da faixa atual e dos cabeçalhos de Busca, Biblioteca e Recentes. São 22 materiais locais, entre papel, retícula, curvas de nível, água e ASCII.
 
 **Do tema** acompanha o tema selecionado. Se escolher um material manualmente, ele continua ativo ao trocar a paleta. **Sem textura** deixa esses painéis lisos. A seleção também faz parte do JSON de aparência.
+
+### Barra da janela no PC
+
+Em **Configurações → Aparência → Janela**, ajuste o estilo, a posição, a largura e as cores dos três botões. No estilo **Linhas**, também dá para mudar a espessura. Passe o mouse ou use Tab para ver o símbolo de cada ação. O primeiro botão recolhe o ORBIT na ilha, o segundo alterna o tamanho do painel e o terceiro fecha o ORBIT e volta ao Spotify.

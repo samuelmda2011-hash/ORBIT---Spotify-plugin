@@ -300,3 +300,71 @@
 .orbit-app[data-look-theme=lagoon] .player-bar {
   border-color:color-mix(in srgb,var(--ink) 18%,var(--surface));
 }
+
+/* ORBIT's own caption uses the free part of the host title bar. */
+.orbit-app[data-look-desktop=true] {
+  --caption-surface:#090a0c;
+  --native-titlebar:38px;
+}
+.orbit-app[data-look-desktop=true][data-native-frame=true] {
+  --native-titlebar:max(48px,env(titlebar-area-height,0px));
+}
+.orbit-app[data-caption-fill=theme] {--caption-surface:var(--surface)}
+.orbit-app[data-caption-fill=custom] {--caption-surface:var(--look-caption-bg,#0a0b0d)}
+.orbit-app[data-look-desktop=true] :is(.native-titlebar,.caption-sample) {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  background:var(--caption-surface);
+  border-bottom:1px solid var(--hair);
+}
+.orbit-app[data-look-desktop=true] .native-titlebar {z-index:8;padding-inline:8px}
+.orbit-app[data-look-desktop=true][data-native-frame=true] .native-titlebar {
+  /* Reserve Spotify's menu and the OS controls when no overlay geometry is exposed. */
+  padding-left:calc(env(titlebar-area-x,64px) + 8px);
+  padding-right:calc(100% - env(titlebar-area-x,64px) - env(titlebar-area-width,calc(100% - 208px)) + 8px);
+}
+.orbit-app[data-look-desktop=true][data-caption-side=left] :is(.native-titlebar,.caption-sample) {justify-content:flex-start}
+.orbit-app .caption-sample {margin:14px 0;padding:4px 8px;min-height:40px;border:1px solid var(--hair);border-radius:8px}
+.orbit-app[data-look-desktop=true] :is(.native-titlebar .orbit-window-buttons,.caption-set) {
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  -webkit-app-region:no-drag;
+}
+.orbit-app[data-look-desktop=true] :is(.native-titlebar .orbit-window-buttons button,.caption-set i) {
+  --key-color:var(--look-caption-min,#59dd84);
+  width:var(--caption-width);
+  height:30px;
+  min-width:0;
+  display:grid;
+  place-items:center;
+  position:relative;
+  padding:0;
+  font:16px/1 system-ui;
+  border-radius:6px;
+  border:1px solid transparent;
+  color:var(--key-color);
+  background:transparent;
+}
+.orbit-app[data-look-desktop=true] :is(.native-titlebar button,.caption-set i):nth-child(2) {--key-color:var(--look-caption-size,#f3cd56)}
+.orbit-app[data-look-desktop=true] :is(.native-titlebar button,.caption-set i):last-child {--key-color:var(--look-caption-close,#ff6469)}
+.orbit-app[data-window-style=round] :is(.native-titlebar .orbit-window-buttons button,.caption-set i)::before {
+  content:"";position:absolute;width:25px;height:25px;border-radius:50%;border:1px solid currentColor;
+}
+.orbit-app[data-window-style=lines] :is(.native-titlebar .orbit-window-buttons button,.caption-set i),
+.orbit-app[data-window-style=dots] :is(.native-titlebar .orbit-window-buttons button,.caption-set i) {font-size:0}
+.orbit-app:is([data-window-style=lines],[data-window-style=dots]) .native-titlebar button .ico {opacity:0}
+.orbit-app:is([data-window-style=lines],[data-window-style=dots]) :is(.native-titlebar .orbit-window-buttons button,.caption-set i)::before {
+  content:"";display:block;position:absolute;inset:0;margin:auto;
+  width:calc(100% - 12px);height:var(--caption-weight);border-radius:8px;background:var(--key-color);
+}
+.orbit-app[data-window-style=dots] :is(.native-titlebar .orbit-window-buttons button,.caption-set i)::before {width:12px;height:12px;border-radius:50%}
+.orbit-app[data-look-desktop=true] .native-titlebar .orbit-window-buttons button:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--key-color) 14%,var(--caption-surface));font-size:16px;
+}
+.orbit-app[data-look-desktop=true] .native-titlebar .orbit-window-buttons button:is(:hover,:focus-visible)::before {opacity:0}
+.orbit-app[data-look-desktop=true] .native-titlebar .orbit-window-buttons button:is(:hover,:focus-visible) .ico {opacity:1}
+.orbit-app[data-look-desktop=true] .native-titlebar button:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+.orbit-app[data-look-desktop=true]:has(.shell[inert]) .native-titlebar .orbit-window-buttons,
+.orbit-app[data-lyrics-full=true] .native-titlebar .orbit-window-buttons {visibility:hidden}

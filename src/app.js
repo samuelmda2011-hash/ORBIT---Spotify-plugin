@@ -638,9 +638,19 @@ const OrbitUI=(()=>{
     }
     async function finish(){if(!adapter.sessionActive()){if(lastSummary?.winner){showReveal(lastSummary);return;}notify(orbitText('Comece uma nova sessão na aba Sessão.'));return;}const snapshot=adapter.getSummary(settings.revealType);if(!snapshot.winner||snapshot.totalMs<1000){notify(orbitText('Ouça uma música por alguns segundos para criar seu ranking.'));return;}lastSummary=await adapter.endSession(settings.revealType);if(disposed)return;renderSession();showReveal(lastSummary);}
     async function voices(){try{const info=await client.request('/voices');if(disposed)return;for(const [selector,items] of [['.piper-list',info.installed],['.catalog-list',info.catalog]]){const select=$(selector);select.replaceChildren();for(const item of items||[]){const option=document.createElement('option');option.value=item.id;option.textContent=item.name||item.id;select.append(option);}}piperVoice=$('.piper-list').value;notify(orbitText('Vozes carregadas. O download só começa quando você pedir.'));}catch(e){notify(e.message);}}
-    async function command(name){switch(name){case 'pip':await togglePiP();break;case 'island-native':await island.toggleNative();break;case 'window-minimize':app.dataset.window='minimized';$('.shell').inert=true;visual.show(false);island.open();options.onWindowMode?.(true);break;
-      case 'window-restore':app.dataset.window='';$('.shell').inert=false;visual.show(page==='listen');options.onWindowMode?.(false);island.collapse();$('[data-cmd=window-size]').setAttribute('aria-pressed','false');app.focus();break;
-      case 'window-size':{const reduced=app.dataset.window!=='restored';app.dataset.window=reduced?'restored':'';$('[data-cmd=window-size]').setAttribute('aria-pressed',String(reduced));break;}
+    function setOrbitSize(restored){
+      app.dataset.window=restored?'restored':'';
+      const button=$('[data-cmd=window-size]');
+      button.setAttribute('aria-pressed',String(restored));
+      const label=orbitText(restored?'Maximizar ORBIT':'Restaurar tamanho do ORBIT');
+      button.title=label;button.setAttribute('aria-label',label);
+      button.textContent=restored?'□':'❐';
+    }
+    let previousWindowSize=false;
+    setOrbitSize(false);
+    async function command(name){switch(name){case 'pip':await togglePiP();break;case 'island-native':await island.toggleNative();break;case 'window-minimize':previousWindowSize=app.dataset.window==='restored';app.dataset.window='minimized';$('.shell').inert=true;visual.show(false);island.open();options.onWindowMode?.(true);break;
+      case 'window-restore':setOrbitSize(previousWindowSize);$('.shell').inert=false;visual.show(page==='listen');options.onWindowMode?.(false);island.collapse();$('[data-cmd=window-size]').focus({preventScroll:true});break;
+      case 'window-size':setOrbitSize(app.dataset.window!=='restored');break;
       case 'appearance-settings':tab('settings');settingsPanel.select('appearance');break;case 'visual-settings':tab('settings');settingsPanel.select('visual');break;case 'floating-settings':tab('settings');settingsPanel.select('floating');break;case 'close':options.onClose?.();break;case 'copy-connection':{
       if(!client.token)return;
       try{await navigator.clipboard.writeText(client.token);notify(orbitText('Código copiado. Cole em Conexões no Spotify.'));}

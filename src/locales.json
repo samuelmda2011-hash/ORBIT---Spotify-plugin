@@ -1,4 +1,8 @@
 {
+  "Desfoque de movimento": ["Motion blur","Desenfoque de movimiento"],
+  "Ajusta o rastro dos títulos ao mudar de aba e do símbolo ORBIT ao quicar.": ["Adjust the trail on headings when switching tabs and on the bouncing ORBIT symbol.","Ajusta la estela de los títulos al cambiar de pestaña y del símbolo ORBIT al rebotar."],
+  "Testar movimento": ["Preview motion","Probar movimiento"],
+  "O efeito está pausado pelas preferências de movimento.": ["Motion preferences have paused this effect.","Las preferencias de movimiento han pausado este efecto."],
   "Material do painel": ["Panel material", "Material del panel"],
   "Do tema": ["From theme", "Del tema"],
   "Sem textura": ["No texture", "Sin textura"],

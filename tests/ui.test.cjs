@@ -1692,3 +1692,33 @@ test('Desktop materials follow a preset, allow an override and survive reopening
   assert.equal(f.$('.orbit-app').dataset.lookMaterial,'paper');
  }finally{f.close();}
 });
+
+test('Motion blur scales with intensity, respects motion settings and stays off by default',()=>{
+ const runs=[];
+ const f=fixture({beforeOpen(w){
+  w.HTMLElement.prototype.animate=function(frames){runs.push({target:this,frames});return {cancel(){}};};
+ }});
+ try{
+  const preview=()=>f.click('.blur-preview');
+  assert.equal(f.$('[data-setting-value=motionBlur]').value,'0%');
+  f.setting('motionBlur',.5);
+  assert.equal(f.$('[data-setting-value=motionBlur]').value,'50%');
+  preview();
+  assert.match(runs.at(-1).frames[0].filter,/drop-shadow\(-1px/);
+  f.setting('lite',false);
+  f.click('.rail [data-brand-button]');
+  assert.match(runs.at(-1).frames[3].filter,/drop-shadow/);
+  assert.equal(runs.at(-1).frames.at(-1).filter,'none');
+  f.click('.rail [data-tab=search]');
+  const title=runs.find(r=>r.target.tagName==='H1');
+  assert.match(title.frames[0].filter,/drop-shadow\(-2\.5px/);
+  assert.equal(title.frames.at(-1).filter,'none');
+  f.w.__orbitExtension.close();f.w.__orbitExtension.open();
+  assert.equal(f.$('[data-setting=motionBlur]').value,'0.5');
+  f.setting('motion',false);
+  assert.equal(f.$('.blur-preview').disabled,true);
+  const before=runs.length;preview();assert.equal(runs.length,before);
+ }finally{f.close();}
+ const reduced=fixture({settings:{motion:true,motionBlur:1},reduced:true});
+ try{assert.equal(reduced.$('[data-setting=motionBlur]').disabled,true);}finally{reduced.close();}
+});

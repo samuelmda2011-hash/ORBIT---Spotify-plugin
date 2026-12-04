@@ -1,3 +1,9 @@
+.orbit-app .blur-row[hidden],.orbit-app [data-blur-paused][hidden] {display:none}
+.orbit-app .blur-controls {display:grid;justify-items:end;gap:8px}
+.orbit-app .blur-preview {display:inline-flex;align-items:center;gap:6px}
+.orbit-app .blur-preview [data-icon] {display:inline-flex}
+.orbit-app .blur-row label {min-width:0}
+
 /* Rolagem suave: camadas próprias para as superfícies que rolam e menos custo por quadro enquanto algo se move.
    O atributo data-scrolling é ligado por comfort.js enquanto houver rolagem e sai ~140 ms depois que ela para. */
 

@@ -83,6 +83,11 @@
           <label class="settings-row"><span><strong>Limite de quadros</strong><small>Vale para o visualizador e a janela flutuante do ORBIT.</small></span><select data-setting="visualRate"><option value="auto">Automático</option><option value="24">24 FPS</option><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label>
           <label class="settings-row"><span><strong>Resolução do visualizador</strong><small>Automática segue o Modo leve. Os níveis manuais ajustam a resolução da cena principal.</small></span><select data-setting="visualQuality"><option value="auto">Automática</option><option value="low">Econômica</option><option value="balanced">Equilibrada</option><option value="high">Nítida</option></select></label>
           <label class="settings-row"><span><strong>Movimento e efeitos</strong><small>Controla as animações do ORBIT, inclusive a reação do visualizador.</small></span><input class="settings-switch" type="checkbox" data-setting="motion"></label>
+          <div class="settings-row blur-row" data-blur-panel>
+            <label for="orbit-blur"><strong>Desfoque de movimento</strong><small>Ajusta o rastro dos títulos ao mudar de aba e do símbolo ORBIT ao quicar.</small><small data-blur-paused hidden>O efeito está pausado pelas preferências de movimento.</small></label>
+            <div class="blur-controls"><span class="settings-range"><input id="orbit-blur" type="range" min="0" max="1" step=".05" data-setting="motionBlur"><output for="orbit-blur" data-setting-value="motionBlur" data-unit="%"></output></span>
+              <button type="button" class="chip blur-preview"><span data-icon="disc" aria-hidden="true"></span>Testar movimento</button></div>
+          </div>
           <label class="settings-row"><span><strong>Animação do mapa neural</strong><small>Controla os movimentos do mapa de gostos.</small></span><input class="settings-switch" type="checkbox" data-setting="neuroEffects"></label>
         </div>
       </section>

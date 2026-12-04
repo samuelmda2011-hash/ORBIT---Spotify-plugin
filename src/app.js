@@ -68,7 +68,18 @@ const OrbitUI=(()=>{
     const appearance=OrbitAppearance.mount(app,{desktop:!options.mobile,signal:controller.signal,preferences:()=>settings,
       commitPreferences(values){settings={...settings,...values};persist();apply();},
       motion:()=>visible&&settings.motion&&!motionPreference.matches,notify});
-    const comfort=OrbitComfort.mount(app,{signal:controller.signal,enabled:()=>settings.motion&&!motionPreference.matches});
+    const comfort=OrbitComfort.mount(app,{signal:controller.signal,enabled:()=>settings.motion&&!motionPreference.matches,
+      blur:()=>options.mobile?0:OrbitComfort.blurRadius(settings)});
+    const blurPanel=$('[data-blur-panel]');
+    const blurControl=blurPanel.querySelector('input'),blurPreview=blurPanel.querySelector('button');
+    blurPanel.hidden=Boolean(options.mobile);
+    function syncBlur(){
+      const disabled=!settings.motion||motionPreference.matches;
+      blurControl.disabled=blurPreview.disabled=disabled;
+      blurPanel.querySelector('[data-blur-paused]').hidden=!disabled;
+      if(disabled||!settings.motionBlur)comfort.stopTrail();
+    }
+    blurPreview.addEventListener('click',()=>comfort.preview(blurPreview.querySelector('[data-icon]')),{signal:controller.signal});
     const opening=OrbitIntro.mount(app,{
       signal:controller.signal,settings:()=>settings,reduced:motionPreference,
       onBefore(){stopSpeech();closeReveal();},
@@ -76,7 +87,7 @@ const OrbitUI=(()=>{
     });
     motionPreference.addEventListener?.('change',()=>{
       if(motionPreference.matches)comfort.stop();
-      opening.refresh();appearance.sync();
+      syncBlur();opening.refresh();appearance.sync();
     },{signal:controller.signal});
 
     const order=$('.player-order'),volume=$('.volume-slider'),volumeButton=$('.volume-button');
@@ -275,10 +286,12 @@ const OrbitUI=(()=>{
     const formatNumber=new Intl.NumberFormat(OrbitLocale.locale,{maximumFractionDigits:2});
     function apply(){neuro.refresh();visual.refresh();app.dataset.mode=settings.mode;app.dataset.lite=String(settings.lite);app.dataset.motion=settings.motion?'on':'off';app.dataset.surface=settings.surface;app.dataset.density=String(settings.density);app.dataset.focus=settings.boldFocus?'bold':'normal';app.style.setProperty('--radius',settings.radius+'px');app.style.setProperty('--accent',settings.accent);const channels=settings.accent.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);app.style.setProperty('--accent-ink',channels[0]*.2126+channels[1]*.7152+channels[2]*.0722>.179?'#000000':'#ffffff');app.style.setProperty('--speed',settings.speed+'s');app.style.setProperty('--ai-primary',settings.aiPrimary);app.style.setProperty('--ai-secondary',settings.aiSecondary);app.style.setProperty('--intro-duration',settings.introDuration+'ms');app.style.setProperty('--intro-glow',String(settings.introGlow));app.style.setProperty('--entry-x',settings.introCorner.endsWith('left')?'-48vw':'48vw');app.style.setProperty('--entry-y',settings.introCorner.startsWith('top')?'-42vh':'42vh');app.style.setProperty('--trail',String(settings.introTrail));const cornerAngle={'bottom-right':39,'bottom-left':141,'top-right':-39,'top-left':-141};app.style.setProperty('--entry-angle',cornerAngle[settings.introCorner]+'deg');app.style.setProperty('--reveal-duration',settings.revealDuration+'ms');
       settingControls.forEach(el=>{if(el.type==='checkbox')el.checked=Boolean(settings[el.dataset.setting]);else if(shadow.activeElement!==el)el.value=settings[el.dataset.setting];});
+      syncBlur();
       for(const output of settingValues){
         const key=output.dataset.settingValue,unit=output.dataset.unit,value=settings[key];
         const display=unit==='%'?value*100:key==='revealDuration'?value/1000:value;
         output.value=formatNumber.format(display)+unit;
+        if(key==='motionBlur')blurControl.setAttribute('aria-valuetext',output.value);
       }
       paintPiPHelp();
       $$('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===settings.mode)));$$('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===settings.accent)));

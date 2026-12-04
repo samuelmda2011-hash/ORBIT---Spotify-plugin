@@ -17,12 +17,12 @@
 .orbit-app .island-handle img{width:22px;height:22px;border-radius:6px}
 .orbit-app .island-title{flex:1;min-width:0;font-size:11px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .orbit-app .island-bars{display:flex;align-items:end;gap:2px;height:12px;flex:none}
-.orbit-app .island-bars i{width:2.5px;height:30%;border-radius:2px;background:var(--accent)}
+.orbit-app .island-bars i{width:2.5px;height:100%;transform:scaleY(.3);transform-origin:bottom;border-radius:2px;background:var(--accent)}
 .orbit-app .orbit-island[data-playing=true] .island-bars i{animation:orbit-dock-eq .9s ease-in-out infinite alternate}
 .orbit-app .island-bars i:nth-child(2){animation-delay:-.3s}.orbit-app .island-bars i:nth-child(3){animation-delay:-.6s}
-@keyframes orbit-dock-eq{from{height:25%}to{height:100%}}
-@media(prefers-reduced-motion:reduce){.orbit-app .island-bars i{animation:none!important;height:60%}}
-.orbit-app[data-motion=off] .island-bars i{animation:none!important;height:60%}
+@keyframes orbit-dock-eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.orbit-app .island-bars i{animation:none!important;transform:scaleY(.6)}}
+.orbit-app[data-motion=off] .island-bars i{animation:none!important;transform:scaleY(.6)}
 .orbit-app .island-sheet{
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"media clock spec tools" "prog prog prog prog";
   align-items:center;row-gap:12px;width:min(660px,calc(100vw - 24px));padding:14px 16px 26px;

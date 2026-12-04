@@ -222,10 +222,12 @@ const OrbitIsland=(()=>{
         latest=state;native?.update(state);
         const name=state.title||orbitText('Visualizador'),cover=C.coverURL(state.cover);
         const duration=Number(state.duration)||0,played=Number(state.progress)||0;
-        title.textContent=name;q('.dock-title').textContent=name;q('.dock-artist').textContent=state.artist||'';
+        // Spotify reports progress often; rewriting identical text would restyle the page every time.
+        const put=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
+        put(title,name);put(q('.dock-title'),name);put(q('.dock-artist'),state.artist||'');
         for(const art of arts)if(art.getAttribute('src')!==cover)art.src=cover;
         fill.style.setProperty('--played',(C.clamp(played/Math.max(1,duration),0,1,0)*100)+'%');
-        q('.t-now').textContent=mmss(played);q('.t-end').textContent=duration?mmss(duration):'--:--';
+        put(q('.t-now'),mmss(played));put(q('.t-end'),duration?mmss(duration):'--:--');
       },
       playing(value){island.dataset.playing=String(Boolean(value));},
       nativeChanged(active){

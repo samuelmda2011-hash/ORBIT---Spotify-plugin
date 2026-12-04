@@ -204,7 +204,8 @@ const OrbitNeuroGraph=(()=>{
       const opening=animated&&openingStart!==null?clamp((now-openingStart)/OPENING,0,1):1;
       const cursorMoving=pointer&&(!cursor||Math.hypot(pointer.x-cursor.x,pointer.y-cursor.y)>.5);
       const continuous=animated&&(opening<1||sprouts.size>0||!economy||Boolean(cursorMoving));
-      if(continuous&&now-lastFrame<(economy?30:14)){schedule();return;}
+      const gap=document.hasFocus?.()===false?66:economy?30:14;
+      if(continuous&&now-lastFrame<gap){schedule();return;}
       lastFrame=now;
       const rect=canvas.getBoundingClientRect();
       const width=Math.floor(rect.width),height=Math.floor(rect.height);

@@ -1,7 +1,7 @@
 /* The Windows audio process is independent of Companion and uses its own local key. */
 const OrbitWindowsAudio=(()=>{
   const base='http://127.0.0.1:43822';
-  async function read(key,signal,onFrame,lite=()=>true){
+  async function read(key,signal,onFrame,lite=()=>true,away=()=>false){
     if(!/^[A-Za-z0-9_-]{43}$/.test(key||''))throw new Error(orbitText('Rode Instalar-ORBIT.cmd para preparar o áudio do Windows.'));
     const headers={Authorization:'Bearer '+key};
     let heard=-Infinity;
@@ -24,7 +24,9 @@ const OrbitWindowsAudio=(()=>{
         if(packet.energy>.004||packet.bass>.025)heard=clock;
         onFrame(packet);
       }
-      const cadence=packet.status==='starting'||clock-heard>700?96:lite()?54:42;
+      const wanted=packet.status==='starting'||clock-heard>700?96:lite()?54:42;
+      // Drawing is capped at 15 fps while another window has focus, so ask no faster than that.
+      const cadence=away()?Math.max(66,wanted):wanted;
       const delay=Math.max(15,cadence-(performance.now()-clock));
       await new Promise(resolve=>{
         function done(){clearTimeout(timer);signal.removeEventListener('abort',done);resolve();}

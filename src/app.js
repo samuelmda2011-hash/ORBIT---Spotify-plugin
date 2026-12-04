@@ -131,7 +131,7 @@ const OrbitUI=(()=>{
       }
     });
     const visual=OrbitVisual.mount(app,{adapter,signal:controller.signal,getSettings:()=>settings,isDemo:options.demo,
-      openLive:options.nativeFrame?(signal,onFrame)=>OrbitWindowsAudio.read(options.audioKey,signal,onFrame,()=>settings.lite):null
+      openLive:options.nativeFrame?(signal,onFrame)=>OrbitWindowsAudio.read(options.audioKey,signal,onFrame,()=>settings.lite,()=>!document.hasFocus()):null
     });
     const nativeIsland=options.nativeFrame?OrbitIslandWindow.create({
       key:options.audioKey,control:name=>transport(name),seek:ms=>adapter.seek?.(ms),

@@ -67,3 +67,5 @@
 @media(max-width:600px){.orbit-app .search-hero{flex-direction:column;align-items:flex-start}.orbit-app .hero-art{width:120px;height:120px}}
 .orbit-app[data-motion=off] :is(.search-results>*,.search-hero){animation:none;transition:none}
 @media(prefers-reduced-motion:reduce){.orbit-app :is(.search-results>*,.search-hero){animation:none;transition:none}}
+
+.orbit-app[data-away=true],.orbit-app[data-away=true] *,.orbit-app[data-away=true] *::before,.orbit-app[data-away=true] *::after{animation-play-state:paused!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

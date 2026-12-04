@@ -235,10 +235,12 @@ const OrbitVisual=(()=>{
     function cancelDraw(){
       cancelFrame?.();cancelFrame=null;
     }
+    // Another window (a game, usually) has focus: draw less so it gets the CPU and GPU.
+    function away(){return !document.hasFocus()&&!floating?.window?.document?.hasFocus?.();}
     function schedule(wait=0){
       if(!active()||!reactive()&&!floating&&!island||signal.aborted||cancelFrame)return;
       const owner=floating?.window;
-      if(wait>2&&!stageVisible()){
+      if(wait>2&&(!stageVisible()||away())){
         const clock=owner||window;
         const id=clock.setTimeout(draw,wait);
         cancelFrame=()=>clock.clearTimeout(id);
@@ -315,7 +317,8 @@ const OrbitVisual=(()=>{
       const spinning=!visualSignal&&(floating||island)&&animate&&playing;
       const playingNow=watching||hasTail;
       const baseRate=settings.visualRate==='auto'?(settings.lite?30:60):Number(settings.visualRate);
-      const rate=stageVisible()?baseRate:Math.min(baseRate,floating?.rate?.()||baseRate);
+      const wanted=stageVisible()?baseRate:Math.min(baseRate,floating?.rate?.()||baseRate);
+      const rate=away()?Math.min(wanted,15):wanted;
       const interval=1000/rate,sinceTick=now-frameTick;
       if(playingNow||spinning){
         if(sinceTick<interval-1){schedule(interval-sinceTick);return;}
